@@ -428,7 +428,33 @@
         }
         
         /* ═══════════ WELCOME ═══════════ */
-        .program-section { background: linear-gradient(180deg, #fbf8f2 0%, #ffffff 55%); }
+        /* Soft gradient light backgrounds */
+        .program-section {
+            background:
+                radial-gradient(900px 600px at 8% 4%,   rgba(248, 222, 126, 0.30), transparent 60%),
+                radial-gradient(800px 600px at 95% 18%, rgba(5, 191, 219, 0.16),  transparent 60%),
+                radial-gradient(700px 700px at 15% 55%, rgba(255, 182, 193, 0.18), transparent 60%),
+                radial-gradient(900px 700px at 90% 70%, rgba(201, 168, 76, 0.20),  transparent 60%),
+                radial-gradient(800px 600px at 40% 100%, rgba(8, 131, 149, 0.12),  transparent 60%),
+                linear-gradient(180deg, #fdfaf3 0%, #f7fbfc 50%, #fdf8f4 100%);
+        }
+        .program-section { overflow: clip; }
+        .program-section > *:not(.cross-decoration) { position: relative; z-index: 1; }
+        .program-section::before { /* slow drifting glow */
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(500px 400px at 70% 35%, rgba(248, 222, 126, 0.22), transparent 70%),
+                radial-gradient(500px 400px at 25% 80%, rgba(5, 191, 219, 0.12),  transparent 70%);
+            animation: glowDrift 18s ease-in-out infinite alternate;
+            pointer-events: none;
+            z-index: 0;
+        }
+        @keyframes glowDrift {
+            from { transform: translate(0, 0); }
+            to   { transform: translate(-6%, 4%); }
+        }
 
         .welcome-intro {
             text-align: center;
@@ -1390,7 +1416,11 @@
         /* Contact Section Styles */
         .contact-section {
             padding: 80px 20px;
-            background: #f8f9fa;
+            background:
+                radial-gradient(700px 500px at 5% 10%,  rgba(248, 222, 126, 0.28), transparent 60%),
+                radial-gradient(700px 500px at 95% 90%, rgba(5, 191, 219, 0.16),  transparent 60%),
+                radial-gradient(600px 500px at 85% 10%, rgba(255, 182, 193, 0.16), transparent 60%),
+                linear-gradient(135deg, #fdfaf3 0%, #f5fafb 100%);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -1709,7 +1739,7 @@
     <section class="cover-container" id="cover">
         <div class="hero-slides" id="hero-slides">
             <div class="hero-slide active" style="background-image: url('./images/alter.jpg');"></div>
-            <div class="hero-slide" style="background-image: url('./images/altarnew.jpg');"></div>
+            <div class="hero-slide" style="background-image: url('./images/holyqurbana.jpg');"></div>
         </div>
         <div class="overlay"></div>
         <canvas id="hero-particles" aria-hidden="true"></canvas>
