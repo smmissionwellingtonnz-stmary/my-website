@@ -117,24 +117,57 @@
             margin-bottom: 2rem;
         }
 
-        .announce-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.65rem;
-            padding: 0.6rem 0.7rem 0.6rem 1.1rem;
-            border-radius: 999px;
+        /* Temporary timings panel (always visible in the hero) */
+        .summer-panel {
+            max-width: 640px;
+            margin: 0 auto;
+            text-align: left;
+            padding: 1.5rem 1.7rem 1.3rem;
+            border-radius: 22px;
             background: rgba(255,255,255,0.08);
             border: 1px solid rgba(230,199,125,0.4);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            color: #fff;
-            font-family: inherit;
-            font-size: 0.85rem;
-            cursor: pointer;
-            transition: background 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 20px 50px -20px rgba(0,0,0,0.5);
         }
-        .announce-pill:hover { background: rgba(255,255,255,0.14); transform: translateY(-2px); }
-        .announce-pill .dot {
+        .summer-head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.4rem; }
+        .summer-label {
+            font-size: 0.72rem; font-weight: 600;
+            letter-spacing: 0.2em; text-transform: uppercase;
+            color: var(--gold-light);
+        }
+        .summer-dates { font-size: 0.9rem; color: rgba(255,255,255,0.8); margin-bottom: 1.1rem; }
+        .summer-dates strong { color: #fff; font-weight: 600; }
+        .summer-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+        .summer-col {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 14px;
+            padding: 0.8rem 1rem 0.5rem;
+        }
+        .summer-col h3 {
+            font-size: 0.7rem; font-weight: 600;
+            letter-spacing: 0.16em; text-transform: uppercase;
+            color: var(--gold-light);
+            margin-bottom: 0.35rem;
+            display: flex; align-items: center; gap: 0.45rem;
+        }
+        .s-row {
+            display: grid; grid-template-columns: 74px 1fr; gap: 0.6rem;
+            align-items: baseline;
+            padding: 0.45rem 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .s-row time { font-weight: 600; font-size: 0.86rem; font-variant-numeric: tabular-nums; color: #fff; }
+        .s-row span { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: rgba(255,255,255,0.85); }
+        .s-row.main span { color: var(--gold-light); font-weight: 600; }
+        .summer-foot {
+            margin-top: 0.9rem;
+            font-family: 'Cormorant Garamond', serif; font-style: italic;
+            font-size: 1.02rem; color: rgba(255,255,255,0.72);
+        }
+
+        .summer-head .dot {
             width: 8px; height: 8px; border-radius: 50%;
             background: var(--gold-light);
             box-shadow: 0 0 0 0 rgba(230,199,125,0.6);
@@ -144,11 +177,6 @@
             0%   { box-shadow: 0 0 0 0 rgba(230,199,125,0.6); }
             70%  { box-shadow: 0 0 0 9px rgba(230,199,125,0); }
             100% { box-shadow: 0 0 0 0 rgba(230,199,125,0); }
-        }
-        .announce-pill .go {
-            display: inline-flex; align-items: center; justify-content: center;
-            width: 26px; height: 26px; border-radius: 50%;
-            background: var(--gold); color: var(--navy); font-size: 0.7rem;
         }
 
         /* ═══════════ SCHEDULE ═══════════ */
@@ -412,6 +440,25 @@
                 filter 0.55s var(--ease-apple);
         }
 
+        /* macOS-style close: quick shrink toward centre + fade */
+        .modal.open.closing .modal-backdrop {
+            background: rgba(8,20,36,0);
+            backdrop-filter: blur(0px) saturate(100%);
+            -webkit-backdrop-filter: blur(0px) saturate(100%);
+            transition: background 0.32s ease, backdrop-filter 0.32s ease, -webkit-backdrop-filter 0.32s ease;
+        }
+        .modal.open.closing .modal-window {
+            opacity: 0;
+            transform: scale(0.86);
+            filter: none;
+            transition:
+                opacity 0.22s cubic-bezier(0.4, 0, 1, 1),
+                transform 0.24s cubic-bezier(0.4, 0, 1, 1);
+        }
+        .modal.open.closing .modal-window .stagger {
+            opacity: 1; transform: none; transition: none;
+        }
+
         /* staggered content */
         .modal-window .stagger {
             opacity: 0;
@@ -558,6 +605,10 @@
                 filter: none;
             }
             .modal.open .modal-window { transform: none; }
+            .modal.open.closing .modal-window { transform: scale(0.94) translateY(12%); }
+
+            .summer-cols { grid-template-columns: 1fr; }
+            .summer-panel { padding: 1.3rem 1.1rem 1.1rem; }
             .modal-head { padding: 1.8rem 1.4rem 1.1rem; }
             .modal-body { padding: 1.1rem 1.2rem 0.2rem; }
             .modal-foot { padding: 0.5rem 1.2rem calc(1.4rem + env(safe-area-inset-bottom)); }
@@ -589,11 +640,28 @@
             <p class="hero-eyebrow">St. Mary's Syro-Malabar Mission · Wellington</p>
             <h1>Holy Qurbana Timings</h1>
             <p class="hero-sub">Join us for prayer and worship throughout the week</p>
-            <button class="announce-pill" type="button" data-open-modal>
-                <span class="dot"></span>
-                Summer timetable in effect, see the new times
-                <span class="go"><i class="fas fa-arrow-right"></i></span>
-            </button>
+            <section class="summer-panel" id="summer-panel" aria-label="Changed Holy Qurbana timings">
+                <div class="summer-head">
+                    <span class="dot"></span>
+                    <span class="summer-label">Change in Holy Qurbana Timings</span>
+                </div>
+                <p class="summer-dates">From <strong>Sunday, 6 December 2026</strong> until the <strong>first week of February 2027</strong></p>
+                <div class="summer-cols">
+                    <div class="summer-col">
+                        <h3><i class="fas fa-church"></i> Sunday</h3>
+                        <div class="s-row"><time>9:30 am</time><span>Rosary</span></div>
+                        <div class="s-row main"><time>10:00 am</time><span>Holy Qurbana</span></div>
+                        <div class="s-row"><time>5:00 pm</time><span>Rosary</span></div>
+                        <div class="s-row main"><time>5:30 pm</time><span>Holy Qurbana</span></div>
+                    </div>
+                    <div class="summer-col">
+                        <h3><i class="fas fa-calendar-week"></i> Tuesday to Friday</h3>
+                        <div class="s-row"><time>6:30 pm</time><span>Rosary</span></div>
+                        <div class="s-row main"><time>7:00 pm</time><span>Holy Qurbana</span></div>
+                    </div>
+                </div>
+                <p class="summer-foot">Regular timings resume from the first week of February.</p>
+            </section>
         </div>
     </header>
 
@@ -709,8 +777,7 @@
                 <span class="modal-tag stagger" style="--i:1">Important Notice</span>
                 <h3 id="announce-title" class="stagger" style="--i:2">Change in Holy Qurbana Timings</h3>
                 <p class="stagger" style="--i:3">
-                    Dear parishioners, please note that from
-                    <strong>Sunday, 6 December 2026</strong> until the
+                    From <strong>Sunday, 6 December 2026</strong> until the
                     <strong>first week of February 2027</strong>, Holy Qurbana will follow the timings below.
                 </p>
             </div>
@@ -732,7 +799,7 @@
             </div>
 
             <div class="modal-foot stagger" style="--i:6">
-                <p>Regular timings resume after the first week of February. We look forward to praying with you.</p>
+                <p>Regular timings resume from the first week of February.</p>
                 <button class="modal-btn" type="button" data-close-modal>Got it, thank you</button>
             </div>
         </div>
@@ -787,10 +854,12 @@
         const ANNOUNCEMENT_UNTIL = new Date("2027-02-08T00:00:00+13:00");
 
         const modal = document.getElementById("announcement");
-        const pill  = document.querySelector(".announce-pill");
+        const summerPanel = document.getElementById("summer-panel");
         let lastFocus = null;
 
         function openModal() {
+            clearTimeout(closeTimer);
+            modal.classList.remove("closing");
             lastFocus = document.activeElement;
             modal.classList.add("open");
             modal.setAttribute("aria-hidden", "false");
@@ -798,11 +867,16 @@
             setTimeout(() => modal.querySelector(".modal-btn").focus({ preventScroll: true }), 400);
         }
 
+        let closeTimer = null;
         function closeModal() {
-            modal.classList.remove("open");
-            modal.setAttribute("aria-hidden", "true");
-            document.body.classList.remove("modal-open");
-            if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+            if (!modal.classList.contains("open") || modal.classList.contains("closing")) return;
+            modal.classList.add("closing");
+            closeTimer = setTimeout(() => {
+                modal.classList.remove("open", "closing");
+                modal.setAttribute("aria-hidden", "true");
+                document.body.classList.remove("modal-open");
+                if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+            }, 330);
         }
 
         // Close on backdrop (outside the box), × button, or "Got it"
@@ -815,8 +889,8 @@
         if (new Date() < ANNOUNCEMENT_UNTIL) {
             // Let the page settle first, then glide the notice in
             window.addEventListener("load", () => setTimeout(openModal, 700));
-        } else if (pill) {
-            pill.style.display = "none";
+        } else if (summerPanel) {
+            summerPanel.style.display = "none";
         }
     });
     </script>
