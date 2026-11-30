@@ -412,6 +412,9 @@
             max-width: 480px;
             max-height: calc(100vh - 2.5rem);
             overflow-y: auto;
+            overflow-x: hidden;
+            scrollbar-width: none;          /* Firefox */
+            -ms-overflow-style: none;       /* old Edge */
             border-radius: 26px;
             background: rgba(255,255,255,0.86);
             backdrop-filter: blur(30px) saturate(180%);
@@ -439,6 +442,8 @@
                 transform 0.75s var(--ease-apple),
                 filter 0.55s var(--ease-apple);
         }
+
+        .modal-window::-webkit-scrollbar { display: none; } /* Chrome / Safari */
 
         /* macOS-style close: quick shrink toward centre + fade */
         .modal.open.closing .modal-backdrop {
@@ -676,7 +681,6 @@
                     <div class="day-icon"><i class="fas fa-church"></i></div>
                     <div>
                         <h2 class="day-name">Sunday</h2>
-                        <div class="day-caption">The Lord's Day</div>
                     </div>
                 </div>
                 <ul class="slots">
@@ -695,7 +699,6 @@
                     <div class="day-icon"><i class="fas fa-sun"></i></div>
                     <div>
                         <h2 class="day-name">Tuesday &amp; Wednesday</h2>
-                        <div class="day-caption">Morning service</div>
                     </div>
                 </div>
                 <ul class="slots">
@@ -711,7 +714,6 @@
                     <div class="day-icon"><i class="fas fa-moon"></i></div>
                     <div>
                         <h2 class="day-name">Thursday &amp; Friday</h2>
-                        <div class="day-caption">Evening service</div>
                     </div>
                 </div>
                 <ul class="slots">
@@ -728,7 +730,6 @@
                     <div class="day-icon"><i class="fas fa-star"></i></div>
                     <div>
                         <h2 class="day-name">Saturday</h2>
-                        <div class="day-caption">Morning service &amp; Novena</div>
                     </div>
                 </div>
                 <ul class="slots">
