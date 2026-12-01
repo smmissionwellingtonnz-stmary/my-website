@@ -4,60 +4,66 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Mathruvedhi · St. Mary's Syro-Malabar Mission</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Marcellus&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Marcellus&family=Noto+Serif+Malayalam:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <!-- Notice Bar CSS -->
     <link rel="stylesheet" href="includes/notice.css">
-    
+
     <!-- Menu Navigation CSS -->
     <link rel="stylesheet" href="includes/header.css">
-    
+
     <!-- Footer CSS -->
     <link rel="stylesheet" href="includes/footer.css">
-    
+
     <style>
-        /* Global Styles */
+        :root {
+            --navy-900: #06121f;
+            --navy-800: #0a2f45;
+            --navy-700: #0a4d68;
+            --teal: #088395;
+            --gold: #F8DE7E;
+            --gold-500: #c9a84c;
+            --gold-600: #b8912f;
+            --gold-700: #8a6a1c;
+            --rose: #c97b8e;
+            --ink: #3d4249;
+            --muted: #7a7d83;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
         }
-        
-        body {
-            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.7;
-            color: #1e1e1e;
-            background-color: #f5f7fa;
-            overflow-x: hidden;
-            width: 100%;
-            max-width: 100%;
-            padding-top: 48px; /* Space for fixed notice bar */
-        }
-        
+
         html {
             overflow-x: hidden;
             width: 100%;
             scroll-behavior: smooth;
         }
-        
-        .container {
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: #1e1e1e;
+            background: #fbf8f2;
+            overflow-x: hidden;
             width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 15px;
+            max-width: 100%;
+            padding-top: 48px; /* Space for fixed notice bar */
         }
-        
-        /* Scroll to top button */
+
+        /* ═══════════ Scroll to top ═══════════ */
         .scroll-top {
             position: fixed;
             bottom: 30px;
             right: 30px;
             width: 50px;
             height: 50px;
-            background: linear-gradient(135deg, #0a4d68, #088395);
-            color: white;
+            background: linear-gradient(135deg, var(--navy-700), var(--teal));
+            color: #fff;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -70,582 +76,521 @@
             transition: all 0.3s ease;
             z-index: 996;
         }
-        
-        .scroll-top.active {
-            opacity: 1;
-            visibility: visible;
-        }
-        
-        .scroll-top:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-        }
-        
-        /* Page Header with Animations */
-        .page-header {
+        .scroll-top.active { opacity: 1; visibility: visible; }
+        .scroll-top:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3); }
+
+        /* ═══════════ HERO ═══════════ */
+        .mv-hero {
             position: relative;
-            height: 360px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 2rem;
             overflow: hidden;
-            margin-bottom: 4rem;
-            margin-top: 0;
-            background: linear-gradient(135deg, 
-                rgba(123, 63, 93, 0.95) 0%, 
-                rgba(74, 123, 138, 0.85) 50%, 
-                rgba(123, 63, 93, 0.95) 100%);
-            clip-path: polygon(0 0, 100% 0, 100% 90%, 50% 100%, 0 95%);
-            z-index: 1;
-            width: 100%;
+            isolation: isolate;
+            text-align: center;
+            color: #fff;
+            padding: 80px 20px 130px;
+            background:
+                radial-gradient(700px 420px at 12% 0%, rgba(248,222,126,0.16), transparent 65%),
+                radial-gradient(600px 420px at 88% 20%, rgba(201,123,142,0.22), transparent 65%),
+                radial-gradient(700px 420px at 80% 100%, rgba(8,131,149,0.25), transparent 65%),
+                linear-gradient(180deg, var(--navy-900) 0%, var(--navy-800) 100%);
         }
-
-        .page-header::before {
-            content: '';
+        .mv-hero .cross-pattern {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: 
-                radial-gradient(circle at 20% 30%, rgba(232, 168, 124, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 80% 70%, rgba(212, 175, 55, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 40% 80%, rgba(74, 123, 138, 0.1) 0%, transparent 50%);
-            animation: pulseBackground 10s infinite alternate;
+            inset: 0;
             z-index: -1;
+            opacity: 0.07;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M29 18h2v24h-2zM23 24h14v2H23z' fill='%23F8DE7E'/%3E%3C/svg%3E");
+            background-size: 60px 60px;
+            -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+                    mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
         }
-
-        @keyframes pulseBackground {
-            0% {
-                background: 
-                    radial-gradient(circle at 20% 30%, rgba(232, 168, 124, 0.15) 0%, transparent 50%),
-                    radial-gradient(circle at 80% 70%, rgba(212, 175, 55, 0.15) 0%, transparent 50%),
-                    radial-gradient(circle at 40% 80%, rgba(74, 123, 138, 0.1) 0%, transparent 50%);
-            }
-            100% {
-                background: 
-                    radial-gradient(circle at 25% 35%, rgba(232, 168, 124, 0.2) 0%, transparent 50%),
-                    radial-gradient(circle at 75% 65%, rgba(212, 175, 55, 0.2) 0%, transparent 50%),
-                    radial-gradient(circle at 45% 75%, rgba(74, 123, 138, 0.15) 0%, transparent 50%);
-            }
-        }
-
-        /* Floating cross elements */
-        .cross-decoration {
+        #mv-particles {
             position: absolute;
-            font-size: 2rem;
-            color: rgba(255, 255, 255, 0.1);
-            z-index: 0;
-            animation: floatCross 15s infinite linear;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .mv-hero-curve {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -1px;
+            width: 100%;
+            height: 70px;
+            display: block;
         }
 
-        .cross-decoration:nth-child(1) {
-            top: 20%;
-            left: 10%;
-            animation-delay: 0s;
+        .mv-crumb {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--gold);
+            text-decoration: none;
+            margin-bottom: 22px;
+            opacity: 0;
+            animation: fadeUp 0.9s ease 0.2s forwards;
+            transition: color 0.3s ease;
         }
+        .mv-crumb:hover { color: #fff; }
+        .mv-crumb i { font-size: 0.7rem; transition: transform 0.3s ease; }
+        .mv-crumb:hover i { transform: translateX(-4px); }
 
-        .cross-decoration:nth-child(2) {
-            top: 60%;
-            right: 15%;
-            animation-delay: -5s;
-            font-size: 2.5rem;
+        .mv-title {
+            font-family: 'Marcellus', serif;
+            font-weight: 400;
+            font-size: clamp(2.6rem, 7vw, 4.8rem);
+            line-height: 1.05;
+            letter-spacing: 0.02em;
+            perspective: 600px;
         }
-
-        .cross-decoration:nth-child(3) {
-            bottom: 30%;
-            left: 20%;
-            animation-delay: -10s;
-            font-size: 1.8rem;
+        .mv-title .char {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(60%) rotateX(-70deg);
+            filter: blur(8px);
+            transform-origin: 50% 100%;
+            animation: charIn 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation-delay: calc(0.35s + var(--ci) * 0.05s);
         }
+        @keyframes charIn { to { opacity: 1; transform: none; filter: blur(0); } }
 
-        @keyframes floatCross {
-            0%, 100% {
-                transform: translateY(0) rotate(0deg);
-            }
-            50% {
-                transform: translateY(-20px) rotate(180deg);
-            }
-        }
-
-        .page-header h1 {
-            font-family: 'Cinzel Decorative', cursive;
-            font-size: clamp(2.5rem, 7vw, 4.5rem);
+        .mv-title-ml {
+            display: block;
+            font-family: 'Noto Serif Malayalam', 'Marcellus', serif;
             font-weight: 700;
-            color: white;
-            position: relative;
-            z-index: 2;
-            letter-spacing: 2px;
-            margin-bottom: 1rem;
-            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
-            animation: fadeInUp 1.2s ease-out;
+            font-size: clamp(1.6rem, 4vw, 2.5rem);
+            line-height: 1.5;
+            color: var(--gold);
+            text-shadow: 0 0 24px rgba(248,222,126,0.35);
+            margin-top: 6px;
+            opacity: 0;
+            animation: fadeUp 1s ease 1s forwards;
         }
 
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .mv-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 22px 0 24px;
+            opacity: 0;
+            animation: fadeUp 1s ease 1.2s forwards;
         }
+        .mv-divider span { height: 1px; width: 60px; background: linear-gradient(90deg, transparent, var(--gold-500)); }
+        .mv-divider span:last-child { background: linear-gradient(90deg, var(--gold-500), transparent); }
+        .mv-divider i { color: var(--gold); font-size: 0.85rem; }
 
         .tagline {
-            font-family: 'Cinzel Decorative', cursive;
-            font-style: italic;
-            font-size: clamp(1.2rem, 3vw, 1.8rem);
-            color: #d4af37;
-            position: relative;
-            z-index: 2;
-            max-width: 800px;
-            margin: 0 auto;
-            font-weight: 500;
-            animation: fadeInUp 1.2s ease-out 0.3s both;
-            padding: 0.5rem 1.5rem;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(5px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: inline-block;
+            max-width: 760px;
+            padding: 10px 26px;
             border-radius: 50px;
+            border: 1px solid rgba(248,222,126,0.35);
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            font-family: 'Marcellus', serif;
+            font-size: clamp(1rem, 2.2vw, 1.25rem);
+            letter-spacing: 0.03em;
+            color: rgba(255,255,255,0.9);
+            opacity: 0;
+            animation: fadeUp 1s ease 1.4s forwards;
         }
 
-        /* Main Content Container */
-        .main-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px 4rem;
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: none; }
         }
 
-        /* Content Sections */
-        .content-section {
-            background: white;
-            padding: 2.5rem;
-            box-shadow: 0 10px 30px rgba(123, 63, 93, 0.08);
-            border-left: 5px solid #7b3f5d;
+        /* ═══════════ PAGE BODY ═══════════ */
+        .mv-body {
             position: relative;
-            overflow: hidden;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            margin-bottom: 4rem;
-            border-radius: 16px;
+            padding: 10px 20px 90px;
+            background:
+                radial-gradient(900px 600px at 8% 6%,   rgba(248, 222, 126, 0.24), transparent 60%),
+                radial-gradient(800px 600px at 95% 22%, rgba(201, 123, 142, 0.12), transparent 60%),
+                radial-gradient(700px 700px at 10% 55%, rgba(5, 191, 219, 0.10),  transparent 60%),
+                radial-gradient(900px 700px at 90% 80%, rgba(201, 168, 76, 0.16), transparent 60%),
+                linear-gradient(180deg, #fbf8f2 0%, #f7fbfc 50%, #fdf8f4 100%);
         }
+        .mv-wrap { max-width: 1140px; margin: 0 auto; }
 
-        .content-section:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(123, 63, 93, 0.12);
-        }
+        .mv-block { margin-bottom: 80px; }
 
-        .content-section::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 100px;
-            height: 100px;
-            background: linear-gradient(135deg, #7b3f5d 0%, transparent 70%);
-            opacity: 0.05;
-            z-index: 0;
-            border-radius: 0 16px 0 0;
-        }
-
-        .section-title {
-            font-family: 'Cinzel Decorative', cursive;
-            font-size: 2.2rem;
-            font-weight: 700;
-            color: #7b3f5d;
-            margin-bottom: 1.5rem;
-            position: relative;
-            padding-bottom: 1rem;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 60px;
-            height: 3px;
-            background: linear-gradient(90deg, #7b3f5d, #e8a87c);
-            border-radius: 2px;
-        }
-
-        .content-section p {
-            margin-bottom: 1.5rem;
-            font-size: 1.1rem;
-            position: relative;
-            z-index: 1;
-            line-height: 1.8;
-        }
-
-        .content-section p:last-child {
-            margin-bottom: 0;
-        }
-
-        /* Filmstrip Slideshow */
-        .slideshow-container {
-            position: relative;
-            width: 100%;
-            height: 550px;
-            overflow: hidden;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
-            margin-bottom: 4rem;
-            background: linear-gradient(to bottom, #1a1a1a, #0a0a0a);
-            padding: 30px 0;
-            border: 15px solid #2c2c2c;
-            border-top-width: 40px;
-            border-bottom-width: 40px;
-            border-radius: 16px;
-        }
-
-        .slideshow-container::before,
-        .slideshow-container::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            width: 100%;
-            height: 30px;
-            background: repeating-linear-gradient(
-                90deg,
-                transparent,
-                transparent 20px,
-                rgba(255, 255, 255, 0.1) 20px,
-                rgba(255, 255, 255, 0.1) 40px
-            );
-            z-index: 2;
-        }
-
-        .slideshow-container::before {
-            top: 0;
-        }
-
-        .slideshow-container::after {
-            bottom: 0;
-        }
-
-        .filmstrip-track {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
+        .mv-head { text-align: center; margin-bottom: 36px; }
+        .mv-eyebrow {
             display: flex;
-            animation: scrollFilmstrip 40s linear infinite;
-            gap: 20px;
-            padding: 0 20px;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.32em;
+            text-transform: uppercase;
+            color: var(--gold-600);
+            margin-bottom: 10px;
+        }
+        .mv-eyebrow::before, .mv-eyebrow::after {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-500));
+        }
+        .mv-eyebrow::after { background: linear-gradient(90deg, var(--gold-500), transparent); }
+        .section-title {
+            font-family: 'Marcellus', serif;
+            font-weight: 400;
+            font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+            line-height: 1.2;
+            color: var(--navy-800);
+        }
+
+        /* scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.in { opacity: 1; transform: none; }
+
+        /* ═══════════ PHOTO REEL ═══════════ */
+        .mv-reel {
+            position: relative;
+            margin: 0 -20px 80px;
+            padding: 10px 0 0;
+        }
+        .reel-viewport {
+            overflow: hidden;
+            padding: 20px 0 30px;
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+                    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+        }
+        .filmstrip-track {
+            display: flex;
+            gap: 22px;
+            width: max-content;
+            animation: reelScroll 60s linear infinite;
             will-change: transform;
         }
-
-        @keyframes scrollFilmstrip {
-            0% {
-                transform: translateY(-50%) translateX(0);
-            }
-            100% {
-                transform: translateY(-50%) translateX(calc(-50% - 10px));
-            }
+        .filmstrip-track.paused,
+        .reel-viewport:hover .filmstrip-track { animation-play-state: paused; }
+        @keyframes reelScroll {
+            from { transform: translateX(0); }
+            to   { transform: translateX(calc(-50% - 11px)); }
         }
 
         .film-frame {
-            flex: 0 0 auto;
-            width: 350px;
-            height: 400px;
             position: relative;
-            background: #000;
+            flex: 0 0 auto;
+            width: 300px;
+            height: 380px;
+            border-radius: 20px;
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            transition: transform 0.5s ease, box-shadow 0.5s ease;
-            border: 8px solid #111;
-            border-top: 12px solid #111;
-            border-bottom: 12px solid #111;
-            border-radius: 8px;
+            cursor: pointer;
+            background: var(--navy-800);
+            box-shadow: 0 20px 40px -22px rgba(10,47,69,0.6);
+            border: 1px solid rgba(201,168,76,0.35);
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease;
         }
-
-        .film-frame::before,
-        .film-frame::after {
-            content: '';
-            position: absolute;
-            left: -10px;
-            width: 10px;
-            height: 100%;
-            background: repeating-linear-gradient(
-                0deg,
-                transparent,
-                transparent 15px,
-                #444 15px,
-                #444 30px
-            );
-            z-index: 1;
-        }
-
-        .film-frame::after {
-            left: auto;
-            right: -10px;
-        }
-
+        .film-frame:nth-child(even) { margin-top: 30px; height: 350px; }
         .film-frame img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
-            transition: transform 0.8s ease;
+            transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
         }
-
-        .film-frame:hover {
-            transform: scale(1.05) translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
-            z-index: 5;
-        }
-
-        .film-frame:hover img {
-            transform: scale(1.1);
-        }
-
-        .film-label {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            background: rgba(0, 0, 0, 0.7);
-            color: white;
-            padding: 10px;
-            font-size: 0.9rem;
-            text-align: center;
-            font-family: 'Courier New', monospace;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .film-frame:hover .film-label {
-            opacity: 1;
-        }
-
-        .slideshow-container:hover .filmstrip-track {
-            animation-play-state: paused;
-        }
-
-        /* Particle Dispersion Effect */
-        .particles-container {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-            overflow: hidden;
-        }
-
-        .particle {
-            position: absolute;
-            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, transparent 70%);
-            border-radius: 50%;
-            animation: floatParticle 15s infinite linear;
-            opacity: 0;
-        }
-
-        .particle.top {
-            top: -50px;
-            background: radial-gradient(circle, 
-                rgba(232, 168, 124, 0.6) 0%, 
-                rgba(212, 175, 55, 0.4) 30%,
-                transparent 70%);
-        }
-
-        .particle.bottom {
-            bottom: -50px;
-            background: radial-gradient(circle, 
-                rgba(74, 123, 138, 0.6) 0%, 
-                rgba(123, 63, 93, 0.4) 30%,
-                transparent 70%);
-        }
-
-        @keyframes floatParticle {
-            0% {
-                transform: translateY(0) translateX(0) rotate(0deg);
-                opacity: 0;
-            }
-            10% {
-                opacity: 0.7;
-            }
-            90% {
-                opacity: 0.3;
-            }
-            100% {
-                transform: translateY(calc(-100vh - 100px)) translateX(calc(var(--x-move) * 100px)) rotate(360deg);
-                opacity: 0;
-            }
-        }
-
-        .slideshow-controls {
-            position: absolute;
-            bottom: 60px;
-            left: 0;
-            width: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 10;
-            gap: 20px;
-        }
-
-        .slideshow-btn {
-            background: rgba(0, 0, 0, 0.7);
-            border: 2px solid #d4af37;
-            color: white;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 1.2rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            backdrop-filter: blur(5px);
-        }
-
-        .slideshow-btn:hover {
-            background: #d4af37;
-            color: #000;
-            transform: scale(1.1);
-        }
-
-        .slideshow-counter {
-            color: white;
-            font-size: 1.2rem;
-            font-weight: 500;
-            background: rgba(0, 0, 0, 0.5);
-            padding: 10px 25px;
-            border-radius: 30px;
-            backdrop-filter: blur(5px);
-            font-family: 'Courier New', monospace;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        /* Leadership Section */
-        .leadership-section {
-            margin-bottom: 4rem;
-        }
-
-        .leadership-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 2rem;
-            width: 100%;
-        }
-
-        .leader-card {
-            background: white;
-            overflow: hidden;
-            box-shadow: 0 8px 25px rgba(123, 63, 93, 0.1);
-            transition: all 0.4s ease;
-            height: 100%;
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeInUpCard 0.8s forwards;
-            position: relative;
-            border-radius: 16px;
-        }
-
-        .leader-card::before {
+        .film-frame::after {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 5px;
-            background: linear-gradient(90deg, #7b3f5d, #e8a87c);
+            inset: 0;
+            background: linear-gradient(180deg, transparent 50%, rgba(6,18,31,0.85));
+            opacity: 0.55;
+            transition: opacity 0.5s ease;
+        }
+        .film-frame:hover { transform: translateY(-8px); box-shadow: 0 30px 50px -22px rgba(10,47,69,0.75); }
+        .film-frame:hover img { transform: scale(1.08); }
+        .film-frame:hover::after { opacity: 1; }
+        .film-label {
+            position: absolute;
+            left: 18px;
+            right: 18px;
+            bottom: 16px;
             z-index: 1;
-            border-radius: 16px 16px 0 0;
+            color: #fff;
+            font-family: 'Marcellus', serif;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            transform: translateY(8px);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
         }
+        .film-label i { color: var(--gold); font-size: 0.85rem; }
+        .film-frame:hover .film-label { transform: none; opacity: 1; }
 
-        @keyframes fadeInUpCard {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .slideshow-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            margin-top: 6px;
         }
+        .slideshow-btn {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 1px solid rgba(10,77,104,0.2);
+            background: #fff;
+            color: var(--navy-800);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            cursor: pointer;
+            box-shadow: 0 10px 24px -14px rgba(10,47,69,0.5);
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .slideshow-btn:hover { background: var(--navy-800); color: var(--gold); border-color: var(--navy-800); transform: translateY(-2px); }
+        .slideshow-counter {
+            font-family: 'Marcellus', serif;
+            font-size: 1.05rem;
+            color: var(--navy-800);
+            padding: 8px 22px;
+            border-radius: 50px;
+            background: #fff;
+            border: 1px solid rgba(201,168,76,0.3);
+            font-variant-numeric: tabular-nums;
+            min-width: 92px;
+            text-align: center;
+        }
+        .slideshow-counter #current-frame { color: var(--gold-600); }
 
-        .leader-image {
-            width: 100%;
-            height: 280px;
+        /* ═══════════ ABOUT ═══════════ */
+        .content-section {
             position: relative;
-            overflow: hidden;
+            background: #fff;
+            border-radius: 24px;
+            padding: 50px 54px 44px;
+            border: 1px solid rgba(201,168,76,0.22);
+            box-shadow: 0 24px 60px -30px rgba(10,47,69,0.3);
+        }
+        .content-section::before {
+            content: '\201C';
+            position: absolute;
+            top: -18px;
+            right: 34px;
+            font-family: 'Marcellus', serif;
+            font-size: 9rem;
+            line-height: 1;
+            color: rgba(201,168,76,0.18);
+            pointer-events: none;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 260px;
+            gap: 50px;
+            align-items: start;
+        }
+        .about-grid .section-title { margin-bottom: 8px; }
+        .mv-line {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 14px 0 26px;
+        }
+        .mv-line span { height: 2px; width: 46px; background: var(--gold-500); border-radius: 2px; }
+        .mv-line i { width: 7px; height: 7px; background: var(--gold-500); transform: rotate(45deg); }
+        .mv-line span:last-child { width: 18px; opacity: 0.5; }
+        .content-section p {
+            font-size: 1.02rem;
+            line-height: 1.9;
+            color: var(--ink);
+            margin-bottom: 18px;
+        }
+        .content-section p:last-child { margin-bottom: 0; }
+        .about-text p:first-child::first-letter {
+            float: left;
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 3.6rem;
+            line-height: 0.9;
+            padding: 6px 10px 0 0;
+            color: var(--gold-600);
         }
 
+        .about-side {
+            position: sticky;
+            top: 90px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .about-fact {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px 18px;
+            border-radius: 16px;
+            background: #f8fafb;
+            border: 1px solid rgba(10,77,104,0.1);
+        }
+        .about-fact i {
+            flex-shrink: 0;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--navy-700), var(--teal));
+            color: var(--gold);
+            font-size: 0.95rem;
+        }
+        .about-fact strong {
+            display: block;
+            font-family: 'Marcellus', serif;
+            font-weight: 400;
+            font-size: 1.02rem;
+            color: var(--navy-800);
+            line-height: 1.3;
+        }
+        .about-fact span { font-size: 0.78rem; color: var(--muted); }
+
+        /* ═══════════ LEADERSHIP ═══════════ */
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px 30px;
+        }
+        .leader-card { text-align: center; }
+        .leader-arch {
+            position: relative;
+            padding: 9px;
+            border-radius: 200px 200px 22px 22px;
+            background: linear-gradient(160deg, var(--gold), var(--gold-500) 45%, var(--gold-700));
+            box-shadow: 0 26px 50px -26px rgba(10,47,69,0.55);
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease;
+        }
+        .leader-arch::before {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            border-radius: 196px 196px 18px 18px;
+            border: 1px solid rgba(255,255,255,0.6);
+            pointer-events: none;
+            z-index: 2;
+        }
+        .leader-image {
+            overflow: hidden;
+            border-radius: 192px 192px 14px 14px;
+            aspect-ratio: 4 / 5;
+            background: var(--navy-800);
+        }
         .leader-image img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.6s ease;
-        }
-
-        .meera-card .leader-image {
-            height: 320px;
-        }
-
-        .meera-card .leader-image img {
             object-position: center top;
+            display: block;
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
         }
-
-        .leader-card:hover .leader-image img {
-            transform: scale(1.1);
-        }
+        .leader-card:hover .leader-arch { transform: translateY(-6px); box-shadow: 0 34px 60px -26px rgba(10,47,69,0.65); }
+        .leader-card:hover .leader-image img { transform: scale(1.06); }
 
         .leader-info {
-            padding: 1.8rem;
-            text-align: center;
-            background: linear-gradient(to bottom, white, #fcf9f7);
+            position: relative;
+            z-index: 3;
+            width: 86%;
+            margin: -30px auto 0;
+            padding: 16px 16px 14px;
+            background: #fff;
+            border-radius: 16px;
+            border-top: 3px solid var(--gold-500);
+            box-shadow: 0 14px 30px -14px rgba(10,47,69,0.35);
         }
-
         .leader-name {
-            font-family: 'Cinzel Decorative', cursive;
-            font-size: 1.6rem;
-            font-weight: 700;
-            color: #7b3f5d;
-            margin-bottom: 0.5rem;
+            font-family: 'Marcellus', serif;
+            font-weight: 400;
+            font-size: 1.22rem;
+            line-height: 1.3;
+            color: var(--navy-800);
+            margin-bottom: 6px;
         }
-
         .leader-position {
-            font-size: 0.95rem;
-            color: #4a7b8a;
-            font-weight: 600;
-            margin-bottom: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            padding: 0.3rem 1rem;
-            background: rgba(232, 168, 124, 0.1);
-            border-radius: 20px;
             display: inline-block;
-        }
-
-        /* WhatsApp Section */
-        .whatsapp-section {
-            margin-bottom: 4rem;
-            background: linear-gradient(135deg, #fcf9f7, white);
-            border: 1px solid rgba(232, 168, 124, 0.3);
-        }
-
-        .whatsapp-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 15px;
-            background: linear-gradient(135deg, #25D366, #1da851);
-            color: white;
-            padding: 20px 35px;
+            padding: 3px 14px;
             border-radius: 50px;
-            font-size: 1.3rem;
+            background: rgba(201,168,76,0.12);
+            color: var(--gold-700);
+            font-size: 0.72rem;
             font-weight: 600;
-            text-decoration: none;
-            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
-            transition: all 0.3s ease;
-            margin-top: 1.5rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        /* ═══════════ WHATSAPP ═══════════ */
+        .whatsapp-section {
             position: relative;
             overflow: hidden;
-            width: 100%;
+            border-radius: 26px;
+            padding: 50px 54px;
+            background: linear-gradient(135deg, var(--navy-800), var(--navy-700));
+            color: #fff;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 20px 50px;
+            align-items: center;
         }
-
+        .whatsapp-section::before {
+            content: '';
+            position: absolute;
+            right: -90px;
+            top: -90px;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(37,211,102,0.25), transparent 70%);
+            pointer-events: none;
+        }
+        .whatsapp-section::after {
+            content: '';
+            position: absolute;
+            left: -70px;
+            bottom: -110px;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(248,222,126,0.18), transparent 70%);
+            pointer-events: none;
+        }
+        .whatsapp-section .mv-eyebrow { justify-content: flex-start; color: var(--gold); }
+        .whatsapp-section .mv-eyebrow::before { display: none; }
+        .whatsapp-section .section-title { color: #fff; margin-bottom: 12px; }
+        .whatsapp-section p { color: rgba(255,255,255,0.78); font-size: 1rem; line-height: 1.8; }
+        .whatsapp-action { position: relative; z-index: 1; text-align: center; }
+        .whatsapp-btn {
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            padding: 18px 34px;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #25D366, #1da851);
+            color: #fff;
+            font-size: 1.05rem;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+            box-shadow: 0 14px 30px -10px rgba(37, 211, 102, 0.6);
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .whatsapp-btn i { font-size: 1.7rem; }
         .whatsapp-btn::before {
             content: '';
             position: absolute;
@@ -653,355 +598,275 @@
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-            transition: left 0.7s ease;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+            animation: btnShine 3.5s ease-in-out infinite;
         }
-
-        .whatsapp-btn:hover::before {
-            left: 100%;
+        @keyframes btnShine {
+            0%, 60% { left: -100%; }
+            100%    { left: 100%; }
         }
-
-        .whatsapp-btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(37, 211, 102, 0.4);
-        }
-
-        .whatsapp-btn i {
-            font-size: 2rem;
-        }
-
+        .whatsapp-btn:hover { transform: translateY(-4px); box-shadow: 0 20px 36px -10px rgba(37, 211, 102, 0.7); }
         .whatsapp-text {
-            font-size: 1rem;
-            color: #333;
-            margin-top: 1rem;
-            text-align: center;
-            opacity: 0.9;
+            margin-top: 14px;
+            max-width: 300px;
+            font-size: 0.82rem !important;
+            line-height: 1.6 !important;
+            color: rgba(255,255,255,0.6) !important;
         }
 
-        /* Gallery Section */
-        .gallery-section {
-            margin-bottom: 4rem;
-        }
-
+        /* ═══════════ GALLERIES ═══════════ */
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1.8rem;
-            width: 100%;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
         }
-
         .gallery-card {
-            background: white;
+            position: relative;
+            display: block;
+            border-radius: 24px;
             overflow: hidden;
-            box-shadow: 0 8px 25px rgba(123, 63, 93, 0.1);
-            transition: all 0.4s ease;
-            height: 100%;
-            opacity: 0;
-            transform: scale(0.95);
-            animation: zoomIn 0.8s forwards;
             cursor: pointer;
-            position: relative;
-            border-radius: 16px;
+            aspect-ratio: 4 / 3;
+            background: var(--navy-800);
+            box-shadow: 0 26px 50px -28px rgba(10,47,69,0.6);
+            border: 1px solid rgba(201,168,76,0.3);
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease;
         }
-
-        .gallery-card::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.6));
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            z-index: 1;
-            border-radius: 16px;
-        }
-
-        .gallery-card:hover::after {
-            opacity: 1;
-        }
-
-        @keyframes zoomIn {
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        .image-container {
-            width: 100%;
-            height: 0;
-            padding-bottom: 75%;
-            position: relative;
-            overflow: hidden;
-        }
-
+        .gallery-card:hover { transform: translateY(-8px); box-shadow: 0 36px 60px -28px rgba(10,47,69,0.7); }
+        .gallery-card:focus-visible { outline: 3px solid var(--gold-500); outline-offset: 4px; }
+        .image-container { position: absolute; inset: 0; }
         .image-container img {
-            position: absolute;
-            top: 0;
-            left: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.6s ease;
+            display: block;
+            transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
         }
-
-        .gallery-card:hover .image-container img {
-            transform: scale(1.1);
+        .gallery-card:hover .image-container img { transform: scale(1.08); }
+        .gallery-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(6,18,31,0) 35%, rgba(6,18,31,0.9) 100%);
         }
-
-        .gallery-title {
-            padding: 1.8rem;
-            text-align: center;
-            position: relative;
+        .gallery-count {
+            position: absolute;
+            top: 18px;
+            right: 18px;
             z-index: 2;
-            background: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            border-radius: 50px;
+            background: rgba(6,18,31,0.55);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+            font-size: 0.78rem;
+            font-weight: 500;
         }
-
+        .gallery-count i { color: var(--gold); }
+        .gallery-title {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 2;
+            padding: 26px 28px;
+            color: #fff;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 20px;
+        }
         .gallery-title h3 {
-            font-family: 'Cinzel Decorative', cursive;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #7b3f5d;
-            margin-bottom: 0.5rem;
+            font-family: 'Marcellus', serif;
+            font-weight: 400;
+            font-size: 1.6rem;
+            line-height: 1.25;
+            margin-bottom: 4px;
         }
-
-        .gallery-title p {
-            font-size: 0.95rem;
-            color: #333;
-            opacity: 0.7;
+        .gallery-title p { font-size: 0.9rem; color: rgba(255,255,255,0.75); }
+        .gallery-open {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(248,222,126,0.6);
+            color: var(--gold);
+            transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
         }
+        .gallery-card:hover .gallery-open { background: var(--gold); color: var(--navy-800); transform: rotate(-45deg); }
 
-        /* Gallery Modal */
+        /* ═══════════ LIGHTBOX ═══════════ */
         .gallery-modal {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.95);
+            inset: 0;
             z-index: 2000;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
+            justify-content: center;
+            padding: 70px 20px 110px;
+            background: rgba(6,18,31,0.96);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
             opacity: 0;
             visibility: hidden;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
         }
-
-        .gallery-modal.active {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .gallery-modal-content {
-            position: relative;
-            width: 90%;
-            max-width: 1000px;
-            height: 85vh;
-            background-color: #000;
-            overflow: hidden;
-            animation: modalFadeIn 0.3s ease;
-            border-radius: 16px;
-        }
-
-        @keyframes modalFadeIn {
-            from {
-                opacity: 0;
-                transform: scale(0.9);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        .gallery-modal-close {
+        .gallery-modal.active { opacity: 1; visibility: visible; }
+        .gm-title {
             position: absolute;
-            top: 15px;
-            right: 20px;
-            background: rgba(0, 0, 0, 0.5);
-            border: none;
-            color: white;
-            font-size: 2rem;
-            cursor: pointer;
-            z-index: 10;
-            width: 50px;
-            height: 50px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            border-radius: 50%;
-            transition: all 0.3s ease;
-            backdrop-filter: blur(5px);
+            top: 22px;
+            left: 28px;
+            right: 90px;
+            color: #fff;
+            font-family: 'Marcellus', serif;
+            font-size: 1.2rem;
         }
-
-        .gallery-modal-close:hover {
-            background: rgba(255, 255, 255, 0.2);
-            transform: rotate(90deg);
+        .gm-title small {
+            display: block;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.68rem;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--gold);
         }
-
         .gallery-modal-image {
             width: 100%;
+            max-width: 1100px;
             height: 100%;
             display: flex;
-            justify-content: center;
             align-items: center;
+            justify-content: center;
         }
-
         .gallery-modal-image img {
             max-width: 100%;
             max-height: 100%;
             object-fit: contain;
-            display: block;
+            border-radius: 12px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+            transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
         }
-
+        .gallery-modal-image img.swap { opacity: 0; transform: scale(0.97); }
+        .gallery-modal-close {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.25);
+            background: rgba(255,255,255,0.06);
+            color: #fff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.35s ease;
+        }
+        .gallery-modal-close:hover { background: var(--gold); color: var(--navy-800); transform: rotate(90deg); }
         .gallery-modal-nav {
             position: absolute;
-            bottom: 20px;
+            bottom: 28px;
             left: 0;
             width: 100%;
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 30px;
+            gap: 24px;
         }
-
         .gallery-modal-prev,
         .gallery-modal-next {
-            background-color: rgba(255, 255, 255, 0.2);
-            border: none;
-            color: white;
-            width: 60px;
-            height: 60px;
+            width: 54px;
+            height: 54px;
             border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 1.5rem;
+            border: 1px solid rgba(248,222,126,0.5);
+            background: rgba(255,255,255,0.05);
+            color: var(--gold);
+            font-size: 1.1rem;
             cursor: pointer;
-            transition: background-color 0.3s ease, transform 0.3s ease;
-            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.35s ease;
         }
-
         .gallery-modal-prev:hover,
-        .gallery-modal-next:hover {
-            background-color: rgba(255, 255, 255, 0.3);
-            transform: scale(1.1);
-        }
-
+        .gallery-modal-next:hover { background: var(--gold); color: var(--navy-800); transform: scale(1.08); }
         .gallery-modal-counter {
-            color: white;
-            font-size: 1.2rem;
-            font-weight: 500;
-            background: rgba(0, 0, 0, 0.5);
-            padding: 10px 20px;
-            border-radius: 30px;
-            backdrop-filter: blur(5px);
+            font-family: 'Marcellus', serif;
+            font-size: 1.1rem;
+            color: #fff;
+            min-width: 80px;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
         }
+        .gallery-modal-counter span:first-child { color: var(--gold); }
 
-        /* Responsive */
-        @media (max-width: 1200px) {
-            .film-frame {
-                width: 300px;
-                height: 350px;
-            }
-        }
-
+        /* ═══════════ RESPONSIVE ═══════════ */
         @media (max-width: 992px) {
-            .page-header { height: 300px; }
-            .content-section { padding: 2rem; }
-            .slideshow-container { height: 500px; }
-            .film-frame {
-                width: 280px;
-                height: 330px;
-            }
-            .leader-image { height: 250px; }
-            .meera-card .leader-image { height: 290px; }
+            .about-grid { grid-template-columns: 1fr; gap: 30px; }
+            .about-side { position: static; flex-direction: row; flex-wrap: wrap; }
+            .about-fact { flex: 1 1 200px; }
+            .leadership-grid { grid-template-columns: repeat(2, 1fr); max-width: 640px; margin: 0 auto; }
+            .whatsapp-section { grid-template-columns: 1fr; text-align: center; padding: 44px 32px; }
+            .whatsapp-section .mv-eyebrow { justify-content: center; }
+            .whatsapp-text { margin-left: auto; margin-right: auto; }
         }
-
         @media (max-width: 768px) {
-            body {
-                padding-top: 44px;
+            body { padding-top: 44px; }
+            .mv-hero { padding: 64px 18px 100px; }
+            .mv-hero-curve { height: 44px; }
+            .mv-block { margin-bottom: 60px; }
+            .content-section { padding: 36px 26px 30px; }
+            .film-frame { width: 240px; height: 310px; }
+            .film-frame:nth-child(even) { height: 285px; margin-top: 24px; }
+            .film-label { opacity: 1; transform: none; font-size: 0.95rem; }
+            .gallery-grid { grid-template-columns: 1fr; gap: 22px; }
+            .scroll-top { bottom: 20px; right: 20px; width: 40px; height: 40px; font-size: 1rem; }
+        }
+        @media (max-width: 576px) {
+            body { padding-top: 40px; }
+            .tagline { border-radius: 18px; padding: 10px 18px; }
+            .mv-body { padding: 0 16px 70px; }
+            .mv-reel { margin: 0 -16px 60px; }
+            .film-frame { width: 210px; height: 270px; border-radius: 16px; }
+            .film-frame:nth-child(even) { height: 250px; margin-top: 20px; }
+            .leadership-grid { grid-template-columns: repeat(2, 1fr); max-width: none; gap: 28px 14px; }
+            .about-fact { flex: 1 1 calc(50% - 7px); padding: 12px; gap: 10px; }
+            .about-fact i { width: 34px; height: 34px; border-radius: 10px; font-size: 0.8rem; }
+            .about-fact strong { font-size: 0.92rem; }
+            .leader-arch { padding: 6px; }
+            .leader-info { width: 94%; margin-top: -22px; padding: 10px 8px 9px; border-radius: 12px; }
+            .leader-name { font-size: 0.98rem; margin-bottom: 4px; }
+            .leader-position { font-size: 0.6rem; letter-spacing: 0.1em; padding: 2px 10px; }
+            .whatsapp-section { padding: 36px 22px; border-radius: 22px; }
+            .whatsapp-btn { padding: 16px 26px; font-size: 1rem; }
+            .gallery-title { padding: 20px; }
+            .gallery-title h3 { font-size: 1.3rem; }
+            .gallery-open { width: 42px; height: 42px; }
+            .mv-eyebrow::before, .mv-eyebrow::after { width: 24px; }
+            .gm-title { left: 18px; font-size: 1rem; }
+            .gallery-modal-prev, .gallery-modal-next { width: 46px; height: 46px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .mv-crumb, .mv-title .char, .mv-title-ml, .mv-divider, .tagline {
+                animation-duration: 0.01s !important;
+                animation-delay: 0s !important;
             }
-            
-            .page-header {
-                height: 260px;
-                clip-path: polygon(0 0, 100% 0, 100% 95%, 50% 100%, 0 95%);
-            }
-            
-            .page-header h1 { font-size: 2.2rem; }
-            .tagline { font-size: 1.1rem; }
-            
-            .main-content { padding: 0 15px 3rem; }
-            .content-section { padding: 1.8rem; }
-            .slideshow-container { height: 450px; }
-            .film-frame {
-                width: 240px;
-                height: 300px;
-            }
-            .section-title { font-size: 1.8rem; }
-            
-            .leadership-grid {
-                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-                gap: 1.5rem;
-            }
-            
-            .gallery-grid {
-                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-                gap: 1.5rem;
-            }
-            
-            .slideshow-controls { bottom: 40px; }
-            .slideshow-btn {
-                width: 40px;
-                height: 40px;
-                font-size: 1rem;
-            }
-            .slideshow-counter {
-                font-size: 1rem;
-                padding: 8px 15px;
-            }
-            
-            .gallery-modal-content {
-                width: 95%;
-                height: 80vh;
-            }
+            .filmstrip-track, .whatsapp-btn::before { animation: none; }
+            .reel-viewport { overflow-x: auto; }
+            .reveal { opacity: 1; transform: none; transition: none; }
         }
 
-        @media (max-width: 576px) {
-            body {
-                padding-top: 40px;
-            }
-            
-            .page-header { height: 220px; }
-            .page-header h1 { font-size: 2rem; }
-            .tagline { font-size: 1rem; }
-            
-            .content-section { padding: 1.5rem; }
-            .slideshow-container { height: 380px; }
-            .film-frame {
-                width: 200px;
-                height: 250px;
-            }
-            
-            .leadership-grid { grid-template-columns: 1fr; }
-            .gallery-grid { grid-template-columns: 1fr; }
-            
-            .whatsapp-btn {
-                padding: 18px 25px;
-                font-size: 1.1rem;
-            }
-            
-            .scroll-top {
-                bottom: 20px;
-                right: 20px;
-                width: 40px;
-                height: 40px;
-                font-size: 1rem;
-            }
-        }
+        #notice-container, #footer-placeholder { width: 100%; }
     </style>
 </head>
 <body>
@@ -1014,186 +879,189 @@
     </div>
 
     <!-- Page Header -->
-    <div class="page-header">
-        <div class="cross-decoration">✝</div>
-        <div class="cross-decoration">✝</div>
-        <div class="cross-decoration">✝</div>
-        <h1>Mathruvedhi  .  മാതൃവേദി</h1>
-        <p class="tagline">Building Strong Families, Nurturing Faith, Empowering Mothers</p>
-    </div>
+    <header class="mv-hero">
+        <div class="cross-pattern" aria-hidden="true"></div>
+        <canvas id="mv-particles" aria-hidden="true"></canvas>
 
-    <div class="main-content">
-        <!-- Filmstrip Slideshow with Particle Effects -->
-        <div class="slideshow-container">
-            <div class="particles-container" id="particles-container"></div>
-            <div class="filmstrip-track" id="filmstrip-track"></div>
+        <a href="ministries.html" class="mv-crumb"><i class="fas fa-arrow-left"></i> Ministries</a>
+        <h1 class="mv-title" aria-label="Mathruvedhi">
+            <span data-split>Mathruvedhi</span>
+            <span class="mv-title-ml" lang="ml">മാതൃവേദി</span>
+        </h1>
+        <div class="mv-divider" aria-hidden="true"><span></span><i class="fas fa-cross"></i><span></span></div>
+        <p class="tagline">Building Strong Families, Nurturing Faith, Empowering Mothers</p>
+
+        <svg class="mv-hero-curve" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,70 L0,40 Q720,-30 1440,40 L1440,70 Z" fill="#fbf8f2"></path>
+        </svg>
+    </header>
+
+    <main class="mv-body">
+        <!-- Photo reel -->
+        <section class="mv-reel" aria-label="Mathruvedhi photos">
+            <div class="reel-viewport">
+                <div class="filmstrip-track" id="filmstrip-track"></div>
+            </div>
             <div class="slideshow-controls">
-                <button class="slideshow-btn" id="prev-btn">
+                <button class="slideshow-btn" id="reel-toggle" aria-label="Pause slideshow">
                     <i class="fas fa-pause"></i>
                 </button>
                 <div class="slideshow-counter">
                     <span id="current-frame">1</span> / <span id="total-frames">12</span>
                 </div>
-                <button class="slideshow-btn" id="next-btn">
-                    <i class="fas fa-play"></i>
-                </button>
             </div>
-        </div>
+        </section>
 
-        <!-- Page Description -->
-        <div class="content-section">
-            <h2 class="section-title">About Mathruvedhi</h2>
-            <p>SM Mission Wellington Mathruvedhi launched on March 9, 2024 the day after International Women's Day. Mathruvedhi focuses on building strong families, nurturing faith, providing mutual support and empowering mothers within the church and community.</p>
-            <p>Mathruvedhi actively participates in church activities and assisting with spiritual events. A core mission is to help mothers nurture the faith of their children and pass on Christian values to future generations.</p>
-            <p>Through regular gatherings, prayer meetings, and community service, Mathruvedhi creates a supportive network where mothers can share experiences, strengthen their spiritual lives, and contribute to the growth of the parish community.</p>
-        </div>
+        <div class="mv-wrap">
+            <!-- About -->
+            <section class="mv-block content-section reveal">
+                <div class="about-grid">
+                    <div class="about-text">
+                        <h2 class="section-title">About Mathruvedhi</h2>
+                        <div class="mv-line"><span></span><i></i><span></span></div>
+                        <p>SM Mission Wellington Mathruvedhi launched on March 9, 2024 the day after International Women's Day. Mathruvedhi focuses on building strong families, nurturing faith, providing mutual support and empowering mothers within the church and community.</p>
+                        <p>Mathruvedhi actively participates in church activities and assisting with spiritual events. A core mission is to help mothers nurture the faith of their children and pass on Christian values to future generations.</p>
+                        <p>Through regular gatherings, prayer meetings, and community service, Mathruvedhi creates a supportive network where mothers can share experiences, strengthen their spiritual lives, and contribute to the growth of the parish community.</p>
+                    </div>
+                    <aside class="about-side">
+                        <div class="about-fact"><i class="fas fa-calendar-check"></i><div><strong>March 9, 2024</strong><span>Launched</span></div></div>
+                        <div class="about-fact"><i class="fas fa-house-chimney"></i><div><strong>Strong Families</strong><span>Building</span></div></div>
+                        <div class="about-fact"><i class="fas fa-hands-praying"></i><div><strong>Faith</strong><span>Nurturing</span></div></div>
+                        <div class="about-fact"><i class="fas fa-hand-holding-heart"></i><div><strong>Mothers</strong><span>Empowering</span></div></div>
+                    </aside>
+                </div>
+            </section>
 
-        <!-- Leadership Section -->
-        <div class="leadership-section">
-            <h2 class="section-title">Our Leadership Team</h2>
-            <div class="leadership-grid">
-                <div class="leader-card">
-                    <div class="leader-image">
-                        <img src="images/frjoseph1.jpg" alt="Fr. Joseph Kunnackat">
-                    </div>
-                    <div class="leader-info">
-                        <h3 class="leader-name">Fr. Joseph Kunnackat</h3>
-                        <p class="leader-position">Director</p>
-                    </div>
+            <!-- Leadership -->
+            <section class="mv-block leadership-section">
+                <div class="mv-head reveal">
+                    <p class="mv-eyebrow">Mathruvedhi</p>
+                    <h2 class="section-title">Our Leadership Team</h2>
                 </div>
-                
-                <div class="leader-card">
-                    <div class="leader-image">
-                        <img src="images/jolly.jpg" alt="Jolly Kurian">
+                <div class="leadership-grid">
+                    <div class="leader-card reveal">
+                        <div class="leader-arch"><div class="leader-image"><img src="images/frjoseph1.jpg" alt="Fr. Joseph Kunnackat" loading="lazy"></div></div>
+                        <div class="leader-info">
+                            <h3 class="leader-name">Fr. Joseph Kunnackat</h3>
+                            <p class="leader-position">Director</p>
+                        </div>
                     </div>
-                    <div class="leader-info">
-                        <h3 class="leader-name">Jolly Kurian</h3>
-                        <p class="leader-position">President</p>
-                    </div>
-                </div>
-                
-                <div class="leader-card meera-card">
-                    <div class="leader-image">
-                        <img src="images/meera.jpg" alt="Meera Tharayil">
-                    </div>
-                    <div class="leader-info">
-                        <h3 class="leader-name">Meera Tharayil</h3>
-                        <p class="leader-position">Vice President</p>
-                    </div>
-                </div>
-                
-                <div class="leader-card">
-                    <div class="leader-image">
-                        <img src="images/priya.jpg" alt="Priya Sebastian">
-                    </div>
-                    <div class="leader-info">
-                        <h3 class="leader-name">Priya Sebastian</h3>
-                        <p class="leader-position">Secretary</p>
-                    </div>
-                </div>
-                
-                <div class="leader-card">
-                    <div class="leader-image">
-                        <img src="images/mini.jpg" alt="Mini Jessil">
-                    </div>
-                    <div class="leader-info">
-                        <h3 class="leader-name">Mini Jessil</h3>
-                        <p class="leader-position">Joint Secretary</p>
-                    </div>
-                </div>
-                
-                <div class="leader-card">
-                    <div class="leader-image">
-                        <img src="images/gijo.jpg" alt="Gijo Joseph">
-                    </div>
-                    <div class="leader-info">
-                        <h3 class="leader-name">Gijo Joseph</h3>
-                        <p class="leader-position">Treasurer</p>
-                    </div>
-                </div>
-            </div>
-        </div>
 
-        <!-- WhatsApp Group Join Button -->
-        <div class="whatsapp-section content-section">
-            <h2 class="section-title">Join Our Community</h2>
-            <p>Connect with other mothers, stay updated on upcoming events, and be part of our supportive community.</p>
-            <a href="https://chat.whatsapp.com/FQmHv3SvyorETOQ7UEzDh4" target="_blank" class="whatsapp-btn">
-                <i class="fab fa-whatsapp"></i> Join WhatsApp Group
-            </a>
-            <p class="whatsapp-text">Click above to join our Mathruvedhi WhatsApp group. Request to join if you would like to be part of our community.</p>
-        </div>
+                    <div class="leader-card reveal">
+                        <div class="leader-arch"><div class="leader-image"><img src="images/jolly.jpg" alt="Jolly Kurian" loading="lazy"></div></div>
+                        <div class="leader-info">
+                            <h3 class="leader-name">Jolly Kurian</h3>
+                            <p class="leader-position">President</p>
+                        </div>
+                    </div>
 
-        <!-- Photo Galleries -->
-        <div class="gallery-section">
-            <h2 class="section-title">Our Photo Galleries</h2>
-            <div class="gallery-grid">
-                <div class="gallery-card" id="liturgical-gallery">
-                    <div class="image-container">
-                        <img src="images/mathruvedidecoration1.jpg" alt="Liturgical Decorations">
+                    <div class="leader-card reveal">
+                        <div class="leader-arch"><div class="leader-image"><img src="images/meera.jpg" alt="Meera Tharayil" loading="lazy"></div></div>
+                        <div class="leader-info">
+                            <h3 class="leader-name">Meera Tharayil</h3>
+                            <p class="leader-position">Vice President</p>
+                        </div>
                     </div>
-                    <div class="gallery-title">
-                        <h3>Liturgical Decorations</h3>
-                        <p>Beautiful decorations for our church services and events</p>
+
+                    <div class="leader-card reveal">
+                        <div class="leader-arch"><div class="leader-image"><img src="images/priya.jpg" alt="Priya Sebastian" loading="lazy"></div></div>
+                        <div class="leader-info">
+                            <h3 class="leader-name">Priya Sebastian</h3>
+                            <p class="leader-position">Secretary</p>
+                        </div>
+                    </div>
+
+                    <div class="leader-card reveal">
+                        <div class="leader-arch"><div class="leader-image"><img src="images/mini.jpg" alt="Mini Jessil" loading="lazy"></div></div>
+                        <div class="leader-info">
+                            <h3 class="leader-name">Mini Jessil</h3>
+                            <p class="leader-position">Joint Secretary</p>
+                        </div>
+                    </div>
+
+                    <div class="leader-card reveal">
+                        <div class="leader-arch"><div class="leader-image"><img src="images/gijo.jpg" alt="Gijo Joseph" loading="lazy"></div></div>
+                        <div class="leader-info">
+                            <h3 class="leader-name">Gijo Joseph</h3>
+                            <p class="leader-position">Treasurer</p>
+                        </div>
                     </div>
                 </div>
-                
-                <div class="gallery-card" id="kozhukatta-gallery">
-                    <div class="image-container">
-                        <img src="images/mathruvedicover1.jpg" alt="Kozhukatta Saturday">
+            </section>
+
+            <!-- WhatsApp Group Join Button -->
+            <section class="mv-block whatsapp-section reveal">
+                <div style="position: relative; z-index: 1;">
+                    <p class="mv-eyebrow"><i class="fab fa-whatsapp"></i>&nbsp;Stay connected</p>
+                    <h2 class="section-title">Join Our Community</h2>
+                    <p>Connect with other mothers, stay updated on upcoming events, and be part of our supportive community.</p>
+                </div>
+                <div class="whatsapp-action">
+                    <a href="https://chat.whatsapp.com/FQmHv3SvyorETOQ7UEzDh4" target="_blank" rel="noopener" class="whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> Join WhatsApp Group
+                    </a>
+                    <p class="whatsapp-text">Click above to join our Mathruvedhi WhatsApp group. Request to join if you would like to be part of our community.</p>
+                </div>
+            </section>
+
+            <!-- Photo Galleries -->
+            <section class="gallery-section">
+                <div class="mv-head reveal">
+                    <p class="mv-eyebrow">Moments</p>
+                    <h2 class="section-title">Our Photo Galleries</h2>
+                </div>
+                <div class="gallery-grid">
+                    <div class="gallery-card reveal" data-gallery="liturgical" role="button" tabindex="0" aria-label="Open Liturgical Decorations gallery">
+                        <div class="image-container">
+                            <img src="images/mathruvedidecoration1.jpg" alt="Liturgical Decorations" loading="lazy">
+                        </div>
+                        <span class="gallery-count"><i class="fas fa-images"></i> <span data-count="liturgical">6</span> photos</span>
+                        <div class="gallery-title">
+                            <div>
+                                <h3>Liturgical Decorations</h3>
+                                <p>Beautiful decorations for our church services and events</p>
+                            </div>
+                            <span class="gallery-open"><i class="fas fa-arrow-right"></i></span>
+                        </div>
                     </div>
-                    <div class="gallery-title">
-                        <h3>Kozhukatta Saturday</h3>
-                        <p>Community gatherings and fellowship events</p>
+
+                    <div class="gallery-card reveal" data-gallery="kozhukatta" role="button" tabindex="0" aria-label="Open Kozhukatta Saturday gallery">
+                        <div class="image-container">
+                            <img src="images/mathruvedicover1.jpg" alt="Kozhukatta Saturday" loading="lazy">
+                        </div>
+                        <span class="gallery-count"><i class="fas fa-images"></i> <span data-count="kozhukatta">18</span> photos</span>
+                        <div class="gallery-title">
+                            <div>
+                                <h3>Kozhukatta Saturday</h3>
+                                <p>Community gatherings and fellowship events</p>
+                            </div>
+                            <span class="gallery-open"><i class="fas fa-arrow-right"></i></span>
+                        </div>
                     </div>
                 </div>
-            </div>
+            </section>
         </div>
-    </div>
-    
-    <!-- Liturgical Decorations Gallery Modal -->
-    <div class="gallery-modal" id="liturgical-modal">
-        <div class="gallery-modal-content">
-            <button class="gallery-modal-close" id="liturgical-close">
-                <i class="fas fa-times"></i>
+    </main>
+
+    <!-- Gallery lightbox (shared by the reel and both galleries) -->
+    <div class="gallery-modal" id="gallery-modal" role="dialog" aria-modal="true" aria-label="Photo viewer">
+        <div class="gm-title"><small>Mathruvedhi</small><span id="gm-title"></span></div>
+        <button class="gallery-modal-close" id="gm-close" aria-label="Close">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="gallery-modal-image">
+            <img id="gm-img" src="" alt="">
+        </div>
+        <div class="gallery-modal-nav">
+            <button class="gallery-modal-prev" id="gm-prev" aria-label="Previous photo">
+                <i class="fas fa-chevron-left"></i>
             </button>
-            <div class="gallery-modal-image">
-                <img id="liturgical-current-img" src="" alt="">
+            <div class="gallery-modal-counter">
+                <span id="gm-index">1</span> / <span id="gm-total">1</span>
             </div>
-            <div class="gallery-modal-nav">
-                <button class="gallery-modal-prev" id="liturgical-prev">
-                    <i class="fas fa-chevron-left"></i>
-                </button>
-                <div class="gallery-modal-counter">
-                    <span id="liturgical-current-index">1</span> / <span id="liturgical-total">6</span>
-                </div>
-                <button class="gallery-modal-next" id="liturgical-next">
-                    <i class="fas fa-chevron-right"></i>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Kozhukatta Saturday Gallery Modal -->
-    <div class="gallery-modal" id="kozhukatta-modal">
-        <div class="gallery-modal-content">
-            <button class="gallery-modal-close" id="kozhukatta-close">
-                <i class="fas fa-times"></i>
+            <button class="gallery-modal-next" id="gm-next" aria-label="Next photo">
+                <i class="fas fa-chevron-right"></i>
             </button>
-            <div class="gallery-modal-image">
-                <img id="kozhukatta-current-img" src="" alt="">
-            </div>
-            <div class="gallery-modal-nav">
-                <button class="gallery-modal-prev" id="kozhukatta-prev">
-                    <i class="fas fa-chevron-left"></i>
-                </button>
-                <div class="gallery-modal-counter">
-                    <span id="kozhukatta-current-index">1</span> / <span id="kozhukatta-total">18</span>
-                </div>
-                <button class="gallery-modal-next" id="kozhukatta-next">
-                    <i class="fas fa-chevron-right"></i>
-                </button>
-            </div>
         </div>
     </div>
 
@@ -1208,55 +1076,53 @@
             // Load notice bar from includes folder
             fetch("includes/notice.html")
                 .then(response => response.text())
-                .then(data => {
-                    document.getElementById("notice-container").innerHTML = data;
-                    console.log("Notice bar loaded");
-                })
+                .then(data => { document.getElementById("notice-container").innerHTML = data; })
                 .catch(error => {
                     console.log("Notice loading error:", error);
                     fetch("notice.html")
                         .then(response => response.text())
-                        .then(data => {
-                            document.getElementById("notice-container").innerHTML = data;
-                        })
+                        .then(data => { document.getElementById("notice-container").innerHTML = data; })
                         .catch(err => console.log("Notice fallback error:", err));
                 });
 
             // Load footer from includes folder
             fetch('includes/footer.html')
                 .then(response => response.text())
-                .then(data => {
-                    document.getElementById('footer-placeholder').innerHTML = data;
-                    console.log("Footer loaded successfully");
-                })
+                .then(data => { document.getElementById('footer-placeholder').innerHTML = data; })
                 .catch(error => {
                     console.log("Footer loading error:", error);
                     fetch('footer.html')
                         .then(response => response.text())
-                        .then(data => {
-                            document.getElementById('footer-placeholder').innerHTML = data;
-                        })
+                        .then(data => { document.getElementById('footer-placeholder').innerHTML = data; })
                         .catch(err => console.log("Footer fallback error:", err));
                 });
 
-            // Scroll to top functionality
+            // Scroll to top
             const scrollTop = document.getElementById('scroll-top');
             window.addEventListener('scroll', function() {
-                if (window.pageYOffset > 300) {
-                    scrollTop.classList.add('active');
-                } else {
-                    scrollTop.classList.remove('active');
-                }
+                scrollTop.classList.toggle('active', window.pageYOffset > 300);
+            });
+            scrollTop.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             });
 
-            scrollTop.addEventListener('click', function() {
-                window.scrollTo({
-                    top: 0,
-                    behavior: 'smooth'
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            // Title letters rise one by one
+            document.querySelectorAll('[data-split]').forEach(el => {
+                const text = el.textContent.trim();
+                el.innerHTML = '';
+                [...text].forEach((ch, i) => {
+                    const span = document.createElement('span');
+                    span.className = 'char';
+                    span.textContent = ch;
+                    span.style.setProperty('--ci', i);
+                    span.setAttribute('aria-hidden', 'true');
+                    el.appendChild(span);
                 });
             });
 
-            // Filmstrip Slideshow Data
+            // ═══ Photo data ═══
             const filmstripImages = [
                 { src: 'images/mathruvedicover.jpg', label: 'Mathruvedi Gathering' },
                 { src: 'images/mathruvedicover1.jpg', label: 'Community Event' },
@@ -1272,270 +1138,222 @@
                 { src: 'images/kozhukattasaturday6.jpg', label: 'Cultural Exchange' }
             ];
 
-            const filmstripTrack = document.getElementById('filmstrip-track');
-            const currentFrameSpan = document.getElementById('current-frame');
-            const totalFramesSpan = document.getElementById('total-frames');
-            const prevBtn = document.getElementById('prev-btn');
-            const nextBtn = document.getElementById('next-btn');
+            const galleries = {
+                liturgical: {
+                    title: 'Liturgical Decorations',
+                    images: [
+                        'images/mathruvedidecoration1.jpg',
+                        'images/mathruvedidecoration2.jpg',
+                        'images/mathruvedidecoration3.jpg',
+                        'images/mathruvedidecoration4.jpg',
+                        'images/mathruvedidecoration5.jpg',
+                        'images/mathruvedidecoration6.jpg'
+                    ]
+                },
+                kozhukatta: {
+                    title: 'Kozhukatta Saturday',
+                    images: [
+                        'images/kozhukattasaturday10.jpg',
+                        'images/kozhukattasaturday11.jpg',
+                        'images/kozhukattasaturday12.jpg',
+                        'images/kozhukattasaturday13.jpg',
+                        'images/kozhukattasaturday1.jpg',
+                        'images/kozhukattasaturday2.jpg',
+                        'images/kozhukattasaturday3.jpg',
+                        'images/kozhukattasaturday4.jpg',
+                        'images/kozhukattasaturday5.jpg',
+                        'images/kozhukattasaturday6.jpg',
+                        'images/kozhukattasaturday7.jpg',
+                        'images/kozhukattasaturday8.jpg',
+                        'images/kozhukattasaturday9.jpg',
+                        'images/kozhukattasaturday14.jpg',
+                        'images/kozhukattasaturday15.jpg',
+                        'images/kozhukattasaturday16.jpg',
+                        'images/kozhukattasaturday17.jpg',
+                        'images/kozhukattasaturday18.jpg'
+                    ]
+                },
+                reel: {
+                    title: 'Highlights',
+                    images: filmstripImages.map(i => i.src),
+                    labels: filmstripImages.map(i => i.label)
+                }
+            };
 
-            let isPlaying = true;
-            let currentFrameIndex = 0;
-            let animationSpeed = 40;
+            // ═══ Lightbox ═══
+            const modal = document.getElementById('gallery-modal');
+            const gmImg = document.getElementById('gm-img');
+            const gmTitle = document.getElementById('gm-title');
+            const gmIndex = document.getElementById('gm-index');
+            const gmTotal = document.getElementById('gm-total');
+            let current = null, idx = 0;
 
-            function initFilmstrip() {
-                filmstripTrack.innerHTML = '';
-                totalFramesSpan.textContent = filmstripImages.length;
-                const imagesToShow = [...filmstripImages, ...filmstripImages];
-                
-                imagesToShow.forEach((image, index) => {
-                    const filmFrame = document.createElement('div');
-                    filmFrame.className = 'film-frame';
-                    filmFrame.dataset.index = index % filmstripImages.length;
-                    filmFrame.innerHTML = `
-                        <img src="${image.src}" alt="${image.label}">
-                        <div class="film-label">${image.label}</div>
-                    `;
-                    filmstripTrack.appendChild(filmFrame);
+            function showImage(i) {
+                const g = galleries[current];
+                idx = (i + g.images.length) % g.images.length;
+                gmImg.classList.add('swap');
+                setTimeout(() => {
+                    gmImg.src = g.images[idx];
+                    gmImg.alt = g.labels ? g.labels[idx] : g.title + ' photo ' + (idx + 1);
+                    gmTitle.textContent = g.labels ? g.labels[idx] : g.title;
+                    gmIndex.textContent = idx + 1;
+                    gmTotal.textContent = g.images.length;
+                }, 150);
+                gmImg.onload = () => gmImg.classList.remove('swap');
+                gmImg.onerror = () => gmImg.classList.remove('swap');
+            }
+            function openGallery(name, start) {
+                current = name;
+                showImage(start || 0);
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeGallery() {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            document.getElementById('gm-close').addEventListener('click', closeGallery);
+            document.getElementById('gm-prev').addEventListener('click', () => showImage(idx - 1));
+            document.getElementById('gm-next').addEventListener('click', () => showImage(idx + 1));
+            modal.addEventListener('click', e => {
+                if (e.target === modal || e.target.classList.contains('gallery-modal-image')) closeGallery();
+            });
+            document.addEventListener('keydown', e => {
+                if (!modal.classList.contains('active')) return;
+                if (e.key === 'Escape') closeGallery();
+                else if (e.key === 'ArrowLeft') showImage(idx - 1);
+                else if (e.key === 'ArrowRight') showImage(idx + 1);
+            });
+            let touchX = 0;
+            modal.addEventListener('touchstart', e => { touchX = e.changedTouches[0].screenX; }, { passive: true });
+            modal.addEventListener('touchend', e => {
+                const dx = e.changedTouches[0].screenX - touchX;
+                if (dx < -50) showImage(idx + 1);
+                else if (dx > 50) showImage(idx - 1);
+            }, { passive: true });
+
+            document.querySelectorAll('.gallery-card').forEach(card => {
+                const name = card.dataset.gallery;
+                const countEl = card.querySelector('[data-count]');
+                if (countEl) countEl.textContent = galleries[name].images.length;
+                card.addEventListener('click', () => openGallery(name, 0));
+                card.addEventListener('keydown', e => {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openGallery(name, 0); }
                 });
-                
-                filmstripTrack.style.animationDuration = `${animationSpeed}s`;
-                updateFrameCounter();
-                
-                document.querySelectorAll('.film-frame').forEach(frame => {
-                    frame.addEventListener('click', function() {
-                        currentFrameIndex = parseInt(this.dataset.index);
-                        updateFrameCounter();
-                        highlightCurrentFrame();
+            });
+
+            // ═══ Photo reel ═══
+            const track = document.getElementById('filmstrip-track');
+            const viewport = track.parentElement;
+            const counter = document.getElementById('current-frame');
+            const toggle = document.getElementById('reel-toggle');
+            document.getElementById('total-frames').textContent = filmstripImages.length;
+
+            [...filmstripImages, ...filmstripImages].forEach((image, i) => {
+                const frame = document.createElement('div');
+                frame.className = 'film-frame';
+                frame.dataset.index = i % filmstripImages.length;
+                if (i >= filmstripImages.length) frame.setAttribute('aria-hidden', 'true');
+                frame.innerHTML = `
+                    <img src="${image.src}" alt="${image.label}" loading="lazy">
+                    <div class="film-label"><span>${image.label}</span><i class="fas fa-expand"></i></div>`;
+                frame.addEventListener('click', () => openGallery('reel', +frame.dataset.index));
+                track.appendChild(frame);
+            });
+
+            toggle.addEventListener('click', () => {
+                const paused = track.classList.toggle('paused');
+                toggle.innerHTML = paused ? '<i class="fas fa-play"></i>' : '<i class="fas fa-pause"></i>';
+                toggle.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+            });
+
+            // Counter shows the photo closest to the centre of the screen
+            function updateCounter() {
+                const vr = viewport.getBoundingClientRect();
+                const mid = vr.left + vr.width / 2;
+                let best = null, bestD = Infinity;
+                track.querySelectorAll('.film-frame').forEach(f => {
+                    const r = f.getBoundingClientRect();
+                    const d = Math.abs(r.left + r.width / 2 - mid);
+                    if (d < bestD) { bestD = d; best = f; }
+                });
+                if (best) counter.textContent = +best.dataset.index + 1;
+            }
+            setInterval(updateCounter, 500);
+            updateCounter();
+
+            // ═══ Scroll reveal ═══
+            const reveals = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window && !reduceMotion) {
+                const obs = new IntersectionObserver(entries => {
+                    entries.forEach(e => {
+                        if (!e.isIntersecting) return;
+                        e.target.classList.add('in');
+                        obs.unobserve(e.target);
                     });
+                }, { threshold: 0.15 });
+                document.querySelectorAll('.leader-card, .gallery-card').forEach(el => {
+                    const siblings = [...el.parentElement.children];
+                    el.style.transitionDelay = (siblings.indexOf(el) % 3) * 110 + 'ms';
+                    el.addEventListener('transitionend', () => { el.style.transitionDelay = ''; }, { once: true });
                 });
-                
-                prevBtn.addEventListener('click', togglePlayPause);
-                nextBtn.addEventListener('click', playAnimation);
-                highlightCurrentFrame();
-                setInterval(updateFrameCounter, 1000);
+                reveals.forEach(el => obs.observe(el));
+            } else {
+                reveals.forEach(el => el.classList.add('in'));
             }
 
-            function togglePlayPause() {
-                if (isPlaying) {
-                    filmstripTrack.style.animationPlayState = 'paused';
-                    prevBtn.innerHTML = '<i class="fas fa-play"></i>';
-                } else {
-                    filmstripTrack.style.animationPlayState = 'running';
-                    prevBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            // ═══ Golden light particles in the banner ═══
+            const canvas = document.getElementById('mv-particles');
+            const hero = document.querySelector('.mv-hero');
+            if (canvas && hero && !reduceMotion) {
+                const ctx = canvas.getContext('2d');
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                let W, H, particles = [], running = true;
+                function resize() {
+                    W = canvas.clientWidth; H = canvas.clientHeight;
+                    canvas.width = W * dpr; canvas.height = H * dpr;
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
                 }
-                isPlaying = !isPlaying;
-            }
-
-            function playAnimation() {
-                filmstripTrack.style.animationPlayState = 'running';
-                prevBtn.innerHTML = '<i class="fas fa-pause"></i>';
-                isPlaying = true;
-            }
-
-            function updateFrameCounter() {
-                const transform = getComputedStyle(filmstripTrack).transform;
-                if (transform && transform !== 'none') {
-                    const matrix = new DOMMatrixReadOnly(transform);
-                    const currentTranslateX = matrix.m41;
-                    const trackWidth = filmstripTrack.scrollWidth / 2;
-                    const progress = Math.abs(currentTranslateX) / trackWidth;
-                    currentFrameIndex = Math.floor(progress * filmstripImages.length) % filmstripImages.length;
+                function makeParticle(initial) {
+                    return {
+                        x: Math.random() * W,
+                        y: initial ? Math.random() * H : H + 10,
+                        r: Math.random() * 1.6 + 0.4,
+                        vy: Math.random() * 0.3 + 0.1,
+                        vx: (Math.random() - 0.5) * 0.15,
+                        a: Math.random() * 0.5 + 0.15,
+                        tw: Math.random() * Math.PI * 2
+                    };
                 }
-                currentFrameSpan.textContent = currentFrameIndex + 1;
-            }
-
-            function highlightCurrentFrame() {
-                document.querySelectorAll('.film-frame').forEach(frame => {
-                    frame.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.5)';
-                    frame.style.zIndex = '1';
-                });
-                document.querySelectorAll(`.film-frame[data-index="${currentFrameIndex}"]`).forEach(frame => {
-                    frame.style.boxShadow = '0 20px 40px rgba(212, 175, 55, 0.7)';
-                    frame.style.zIndex = '10';
-                });
-            }
-
-            // Particle Dispersion Effect
-            function createParticles() {
-                const particlesContainer = document.getElementById('particles-container');
-                const particleCount = 80;
-                particlesContainer.innerHTML = '';
-                
-                for (let i = 0; i < particleCount / 2; i++) {
-                    const particle = document.createElement('div');
-                    particle.className = 'particle top';
-                    const size = Math.random() * 15 + 5;
-                    const left = Math.random() * 100;
-                    const delay = Math.random() * 10;
-                    const duration = Math.random() * 10 + 15;
-                    const xMove = Math.random() * 2 - 1;
-                    particle.style.width = `${size}px`;
-                    particle.style.height = `${size}px`;
-                    particle.style.left = `${left}%`;
-                    particle.style.animationDelay = `${delay}s`;
-                    particle.style.animationDuration = `${duration}s`;
-                    particle.style.setProperty('--x-move', xMove);
-                    particlesContainer.appendChild(particle);
+                resize();
+                const count = W < 600 ? 25 : 50;
+                for (let i = 0; i < count; i++) particles.push(makeParticle(true));
+                window.addEventListener('resize', resize);
+                function draw() {
+                    if (!running) return;
+                    ctx.clearRect(0, 0, W, H);
+                    particles.forEach((p, i) => {
+                        p.y -= p.vy; p.x += p.vx; p.tw += 0.03;
+                        if (p.y < -10) particles[i] = makeParticle(false);
+                        const alpha = p.a * (0.6 + 0.4 * Math.sin(p.tw));
+                        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
+                        g.addColorStop(0, `rgba(255, 236, 170, ${alpha})`);
+                        g.addColorStop(1, 'rgba(255, 236, 170, 0)');
+                        ctx.fillStyle = g;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
+                    requestAnimationFrame(draw);
                 }
-                
-                for (let i = 0; i < particleCount / 2; i++) {
-                    const particle = document.createElement('div');
-                    particle.className = 'particle bottom';
-                    const size = Math.random() * 15 + 5;
-                    const left = Math.random() * 100;
-                    const delay = Math.random() * 10;
-                    const duration = Math.random() * 10 + 15;
-                    const xMove = Math.random() * 2 - 1;
-                    particle.style.width = `${size}px`;
-                    particle.style.height = `${size}px`;
-                    particle.style.left = `${left}%`;
-                    particle.style.animationDelay = `${delay}s`;
-                    particle.style.animationDuration = `${duration}s`;
-                    particle.style.setProperty('--x-move', xMove);
-                    particlesContainer.appendChild(particle);
-                }
+                new IntersectionObserver(entries => {
+                    const vis = entries[0].isIntersecting;
+                    if (vis && !running) { running = true; draw(); }
+                    else if (!vis) running = false;
+                }).observe(hero);
+                draw();
             }
-
-            // Image Galleries Data
-            const liturgicalImages = [
-                'images/mathruvedidecoration1.jpg',
-                'images/mathruvedidecoration2.jpg',
-                'images/mathruvedidecoration3.jpg',
-                'images/mathruvedidecoration4.jpg',
-                'images/mathruvedidecoration5.jpg',
-                'images/mathruvedidecoration6.jpg'
-            ];
-            
-            const kozhukattaImages = [
-                'images/kozhukattasaturday10.jpg',
-                'images/kozhukattasaturday11.jpg',
-                'images/kozhukattasaturday12.jpg',
-                'images/kozhukattasaturday13.jpg',
-                'images/kozhukattasaturday1.jpg',
-                'images/kozhukattasaturday2.jpg',
-                'images/kozhukattasaturday3.jpg',
-                'images/kozhukattasaturday4.jpg',
-                'images/kozhukattasaturday5.jpg',
-                'images/kozhukattasaturday6.jpg',
-                'images/kozhukattasaturday7.jpg',
-                'images/kozhukattasaturday8.jpg',
-                'images/kozhukattasaturday9.jpg',
-                'images/kozhukattasaturday14.jpg',
-                'images/kozhukattasaturday15.jpg',
-                'images/kozhukattasaturday16.jpg',
-                'images/kozhukattasaturday17.jpg',
-                'images/kozhukattasaturday18.jpg'
-            ];
-            
-            // Gallery Functionality
-            let currentLiturgicalIndex = 0;
-            let currentKozhukattaIndex = 0;
-            
-            const liturgicalModal = document.getElementById('liturgical-modal');
-            const kozhukattaModal = document.getElementById('kozhukatta-modal');
-            
-            const liturgicalCurrentImg = document.getElementById('liturgical-current-img');
-            const liturgicalCurrentIndex = document.getElementById('liturgical-current-index');
-            const liturgicalTotal = document.getElementById('liturgical-total');
-            
-            const kozhukattaCurrentImg = document.getElementById('kozhukatta-current-img');
-            const kozhukattaCurrentIndex = document.getElementById('kozhukatta-current-index');
-            const kozhukattaTotal = document.getElementById('kozhukatta-total');
-            
-            function initGalleries() {
-                liturgicalTotal.textContent = liturgicalImages.length;
-                kozhukattaTotal.textContent = kozhukattaImages.length;
-                
-                document.getElementById('liturgical-gallery').addEventListener('click', () => {
-                    currentLiturgicalIndex = 0;
-                    updateLiturgicalGallery();
-                    liturgicalModal.classList.add('active');
-                    document.body.style.overflow = 'hidden';
-                });
-                
-                document.getElementById('kozhukatta-gallery').addEventListener('click', () => {
-                    currentKozhukattaIndex = 0;
-                    updateKozhukattaGallery();
-                    kozhukattaModal.classList.add('active');
-                    document.body.style.overflow = 'hidden';
-                });
-                
-                document.getElementById('liturgical-close').addEventListener('click', closeLiturgicalGallery);
-                document.getElementById('kozhukatta-close').addEventListener('click', closeKozhukattaGallery);
-                
-                document.getElementById('liturgical-prev').addEventListener('click', () => {
-                    currentLiturgicalIndex = (currentLiturgicalIndex - 1 + liturgicalImages.length) % liturgicalImages.length;
-                    updateLiturgicalGallery();
-                });
-                
-                document.getElementById('liturgical-next').addEventListener('click', () => {
-                    currentLiturgicalIndex = (currentLiturgicalIndex + 1) % liturgicalImages.length;
-                    updateLiturgicalGallery();
-                });
-                
-                document.getElementById('kozhukatta-prev').addEventListener('click', () => {
-                    currentKozhukattaIndex = (currentKozhukattaIndex - 1 + kozhukattaImages.length) % kozhukattaImages.length;
-                    updateKozhukattaGallery();
-                });
-                
-                document.getElementById('kozhukatta-next').addEventListener('click', () => {
-                    currentKozhukattaIndex = (currentKozhukattaIndex + 1) % kozhukattaImages.length;
-                    updateKozhukattaGallery();
-                });
-                
-                liturgicalModal.addEventListener('click', (e) => {
-                    if (e.target === liturgicalModal) closeLiturgicalGallery();
-                });
-                
-                kozhukattaModal.addEventListener('click', (e) => {
-                    if (e.target === kozhukattaModal) closeKozhukattaGallery();
-                });
-                
-                document.addEventListener('keydown', (e) => {
-                    if (e.key === 'Escape') {
-                        closeLiturgicalGallery();
-                        closeKozhukattaGallery();
-                    }
-                });
-            }
-            
-            function updateLiturgicalGallery() {
-                liturgicalCurrentImg.src = liturgicalImages[currentLiturgicalIndex];
-                liturgicalCurrentIndex.textContent = currentLiturgicalIndex + 1;
-            }
-            
-            function updateKozhukattaGallery() {
-                kozhukattaCurrentImg.src = kozhukattaImages[currentKozhukattaIndex];
-                kozhukattaCurrentIndex.textContent = currentKozhukattaIndex + 1;
-            }
-            
-            function closeLiturgicalGallery() {
-                liturgicalModal.classList.remove('active');
-                document.body.style.overflow = '';
-            }
-            
-            function closeKozhukattaGallery() {
-                kozhukattaModal.classList.remove('active');
-                document.body.style.overflow = '';
-            }
-            
-            // Add animation delays
-            const leaderCards = document.querySelectorAll('.leader-card');
-            const galleryCards = document.querySelectorAll('.gallery-card');
-            
-            leaderCards.forEach((card, index) => {
-                card.style.animationDelay = `${index * 0.1}s`;
-            });
-            
-            galleryCards.forEach((card, index) => {
-                card.style.animationDelay = `${index * 0.1 + 0.3}s`;
-            });
-            
-            // Initialize
-            initFilmstrip();
-            createParticles();
-            initGalleries();
-            setInterval(createParticles, 30000);
         });
     </script>
 </body>
