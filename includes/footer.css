@@ -695,3 +695,13 @@ body > .footer,
 #footer-placeholder {
     margin-top: auto;
 }
+
+/* ============================================================
+   SAFETY NET - if the footer gets loaded twice on a page
+   (e.g. by both the page script and menu.js), show only one
+   ============================================================ */
+.footer ~ .footer,
+#footer-placeholder:has(.footer) ~ .footer,
+.footer ~ #footer-placeholder {
+    display: none !important;
+}
