@@ -197,14 +197,14 @@
             color: #F8DE7E;
             margin-bottom: 1.2rem;
             opacity: 0;
-            animation: fadeUp 1s ease 1.5s forwards;
+            animation: fadeUp 1s ease 3.3s forwards;
         }
         .hero-tag .tag-line {
             display: inline-block;
             height: 1px;
             width: 0;
             background: linear-gradient(90deg, transparent, #F8DE7E);
-            animation: lineGrow 1s cubic-bezier(0.22, 1, 0.36, 1) 1.8s forwards;
+            animation: lineGrow 1s cubic-bezier(0.22, 1, 0.36, 1) 3.6s forwards;
         }
         .hero-tag .tag-line:last-child { background: linear-gradient(90deg, #F8DE7E, transparent); }
         @keyframes lineGrow { to { width: 48px; } }
@@ -226,7 +226,7 @@
             filter: blur(10px);
             transform-origin: 50% 100%;
             animation: charIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-            animation-delay: calc(1.7s + var(--ci) * 0.07s);
+            animation-delay: calc(3.5s + var(--ci) * 0.07s);
         }
         .heading-main .char.space { width: 0.3em; }
         @keyframes charIn { to { opacity: 1; transform: none; filter: blur(0); } }
@@ -243,7 +243,7 @@
             mix-blend-mode: overlay;
             transform: skewX(-20deg);
             opacity: 0;
-            animation: sweep 6s ease-in-out 3.2s infinite;
+            animation: sweep 6s ease-in-out 5.0s infinite;
             pointer-events: none;
         }
         @keyframes sweep {
@@ -269,8 +269,8 @@
             transform: translateY(110%);
             animation: lineUp 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
-        .heading-sub .line:nth-child(1) > span { animation-delay: 2.5s; }
-        .heading-sub .line:nth-child(2) > span { animation-delay: 2.7s; color: rgba(255,255,255,0.85); font-size: 0.7em; letter-spacing: 0.3em; text-transform: uppercase; }
+        .heading-sub .line:nth-child(1) > span { animation-delay: 4.3s; }
+        .heading-sub .line:nth-child(2) > span { animation-delay: 4.5s; color: rgba(255,255,255,0.85); font-size: 0.7em; letter-spacing: 0.3em; text-transform: uppercase; }
         @keyframes lineUp { to { transform: none; } }
 
         .hero-actions {
@@ -280,7 +280,7 @@
             justify-content: center;
             flex-wrap: wrap;
             opacity: 0;
-            animation: fadeUp 1s ease 3.2s forwards;
+            animation: fadeUp 1s ease 5.0s forwards;
         }
         .hero-btn {
             display: inline-flex;
@@ -316,6 +316,65 @@
             to   { opacity: 1; transform: none; }
         }
 
+        /* Frame lines: grow out of both sides of the logo, run sideways,
+           drop down past the title and meet underneath it. After that,
+           light keeps travelling down both sides into the diamond. */
+        .hero-frame {
+            position: absolute;
+            left: 0;
+            top: 0;
+            overflow: visible;
+            pointer-events: none;
+            z-index: -1;
+            filter: drop-shadow(0 0 5px rgba(248,222,126,0.65));
+        }
+        .hero-frame path {
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .hero-frame .frame-line { stroke: none; }   /* guide path only, never shown */
+        /* the travelling light: three layered dashes make a comet with a tail */
+        .hero-frame .frame-spark { stroke-dasharray: 0 99999; }
+        .hero-frame .frame-spark.t1 { stroke: rgba(248,222,126,0.35); stroke-width: 2.2; }
+        .hero-frame .frame-spark.t2 { stroke: rgba(255,236,170,0.75); stroke-width: 2.4; }
+        .hero-frame .frame-spark.t3 { stroke: #fffbe8; stroke-width: 3.2; }
+        .hero-frame .frame-head { opacity: 0; }
+        .hero-frame .frame-head .glow { fill: rgba(248,222,126,0.35); }
+        .hero-frame .frame-head .core { fill: #fffbe8; }
+
+        /* Diamond that lights up where the two lines meet */
+        .hero-frame-knot {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            margin: -5px 0 0 -5px;
+            background: #fffbe8;
+            box-shadow: 0 0 18px 6px rgba(248,222,126,0.9);
+            transform: rotate(45deg) scale(0);
+            opacity: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .hero-frame-knot.pulse { animation: knotFlash 1.3s ease-out; }
+        .hero-frame-knot::before {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border: 1px solid #F8DE7E;
+            opacity: 0;
+        }
+        .hero-frame-knot.pulse::before { animation: knotRing 1.1s ease-out; }
+        @keyframes knotFlash {
+            0%   { opacity: 0; transform: rotate(45deg) scale(0); }
+            20%  { opacity: 1; transform: rotate(45deg) scale(1.3); }
+            100% { opacity: 0; transform: rotate(45deg) scale(0.6); }
+        }
+        @keyframes knotRing {
+            0%   { opacity: 0.9; transform: scale(0.4); }
+            100% { opacity: 0;   transform: scale(3.2); }
+        }
+
         /* Slide progress indicators */
         .hero-progress {
             position: absolute;
@@ -325,7 +384,7 @@
             display: flex;
             gap: 10px;
             opacity: 0;
-            animation: fadeIn 1s ease 3.6s forwards;
+            animation: fadeIn 1s ease 5.4s forwards;
         }
         .hero-progress button {
             width: 46px;
@@ -361,7 +420,7 @@
             text-align: center;
             cursor: pointer;
             opacity: 0;
-            animation: fadeIn 1s ease 3.8s forwards;
+            animation: fadeIn 1s ease 5.6s forwards;
         }
         .scroll-down .mouse {
             display: block;
@@ -405,7 +464,8 @@
         }
         @media (prefers-reduced-motion: reduce) {
             .hero-slide { transition: opacity 1s ease; transform: none !important; }
-            .heading-main .char, .heading-sub .line > span, .logo, .hero-tag, .hero-actions, .scroll-down, .hero-progress {
+            .heading-main .char, .heading-sub .line > span, .logo, .hero-tag, .hero-actions, .scroll-down, .hero-progress,
+            .hero-frame-knot, .hero-frame-knot::before {
                 animation-duration: 0.01s !important; animation-delay: 0s !important;
             }
             .hero-curtain { display: none; }
@@ -1746,6 +1806,20 @@
         <div class="hero-curtain" aria-hidden="true"></div>
 
         <div class="cover-content" id="cover-content">
+            <svg class="hero-frame" id="hero-frame" aria-hidden="true">
+                <path class="frame-line left"></path>
+                <path class="frame-spark t1 left" data-s="170"></path>
+                <path class="frame-spark t2 left" data-s="80"></path>
+                <path class="frame-spark t3 left" data-s="16"></path>
+                <g class="frame-head left"><circle class="glow" r="9"></circle><circle class="core" r="2.6"></circle></g>
+                <path class="frame-line right"></path>
+                <path class="frame-spark t1 right" data-s="170"></path>
+                <path class="frame-spark t2 right" data-s="80"></path>
+                <path class="frame-spark t3 right" data-s="16"></path>
+                <g class="frame-head right"><circle class="glow" r="9"></circle><circle class="core" r="2.6"></circle></g>
+            </svg>
+            <span class="hero-frame-knot" id="hero-frame-knot" aria-hidden="true"></span>
+
             <div class="logo">
                 <img src="./images/logo.png" alt="St. Mary's Logo">
             </div>
@@ -2196,6 +2270,145 @@
                     el.appendChild(span);
                 });
             });
+
+            // ═══ Frame lines: drawn out from the logo, then light keeps travelling along them ═══
+            const frameSvg = document.getElementById('hero-frame');
+            const frameKnot = document.getElementById('hero-frame-knot');
+            const frameContent = document.getElementById('cover-content');
+            const frameCover = document.getElementById('cover');
+            const frameSides = frameSvg ? ['left', 'right'].map(side => ({
+                line: frameSvg.querySelector('.frame-line.' + side),
+                sparks: [...frameSvg.querySelectorAll('.frame-spark.' + side)].map(el => ({ el, s: +el.dataset.s })),
+                head: frameSvg.querySelector('.frame-head.' + side),
+                len: 0
+            })) : [];
+            const TAIL = 180;
+            let sparkX = -1;    // distance of the travelling line along the path (-1 = hidden)
+            let frameLen = 0;
+
+            function paintFrame() {
+                frameSides.forEach(side => {
+                    const len = side.len;
+                    if (!len) return;
+                    const x = sparkX;
+                    side.sparks.forEach(({ el, s }) => {
+                        el.style.strokeDasharray = `${s} ${len + TAIL + 40}`;
+                        el.style.strokeDashoffset = x < 0 ? s : s - x;
+                    });
+                    if (x > 0 && x < len) {
+                        const pt = side.line.getPointAtLength(x);
+                        side.head.setAttribute('transform', `translate(${pt.x} ${pt.y})`);
+                        side.head.style.opacity = Math.min(1, x / 40, (len - x) / 40);
+                    } else {
+                        side.head.style.opacity = 0;
+                    }
+                });
+            }
+
+            function layoutFrame() {
+                if (!frameSvg || !frameContent) return;
+                const logo = frameContent.querySelector('.logo');
+                const wrap = frameContent.querySelector('.heading-main-wrap');
+                const sub = frameContent.querySelector('.heading-sub');
+                if (!logo || !wrap || !sub) return;
+
+                const W = frameContent.offsetWidth, H = frameContent.offsetHeight;
+                const cx = logo.offsetLeft + logo.offsetWidth / 2;
+                const cy = logo.offsetTop + logo.offsetHeight / 2;
+                const gap = 14;
+                const startL = logo.offsetLeft - gap;
+                const startR = logo.offsetLeft + logo.offsetWidth + gap;
+
+                // widest of the title, the two sub lines and the tagline
+                let left = wrap.offsetLeft, right = wrap.offsetLeft + wrap.offsetWidth;
+                sub.querySelectorAll('.line > span').forEach(s => {
+                    left = Math.min(left, s.offsetLeft);
+                    right = Math.max(right, s.offsetLeft + s.offsetWidth);
+                });
+                const tag = frameContent.querySelector('.hero-tag');
+                if (tag) {
+                    const range = document.createRange();
+                    range.selectNodeContents(tag);
+                    const tr = range.getBoundingClientRect(), cr = frameContent.getBoundingClientRect();
+                    if (tr.width) {
+                        left = Math.min(left, tr.left - cr.left);
+                        right = Math.max(right, tr.right - cr.left);
+                    }
+                }
+                const padX = Math.max(18, W * 0.04);
+                const minX = -frameContent.offsetLeft + 10;
+                const maxX = frameCover.clientWidth - frameContent.offsetLeft - 10;
+                const L = Math.min(startL - 20, Math.max(minX, left - padX));
+                const R = Math.max(startR + 20, Math.min(maxX, right + padX));
+                const B = sub.offsetTop + sub.offsetHeight + 14;
+                const r = Math.min(22, (B - cy) / 4);
+
+                frameSvg.setAttribute('width', W);
+                frameSvg.setAttribute('height', H);
+                const d = {
+                    left:  `M ${startL} ${cy} H ${L + r} Q ${L} ${cy} ${L} ${cy + r} V ${B - r} Q ${L} ${B} ${L + r} ${B} H ${cx}`,
+                    right: `M ${startR} ${cy} H ${R - r} Q ${R} ${cy} ${R} ${cy + r} V ${B - r} Q ${R} ${B} ${R - r} ${B} H ${cx}`
+                };
+                frameLen = 0;
+                frameSides.forEach((side, i) => {
+                    const path = d[i === 0 ? 'left' : 'right'];
+                    side.line.setAttribute('d', path);
+                    side.sparks.forEach(({ el }) => el.setAttribute('d', path));
+                    side.len = side.line.getTotalLength();
+                    frameLen = Math.max(frameLen, side.len);
+                });
+                if (frameKnot) { frameKnot.style.left = cx + 'px'; frameKnot.style.top = B + 'px'; }
+                paintFrame();
+            }
+
+            function pulseKnot() {
+                if (!frameKnot) return;
+                frameKnot.classList.remove('pulse');
+                void frameKnot.offsetWidth;
+                frameKnot.classList.add('pulse');
+            }
+
+            const easeInOut = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            const FIRST_DELAY = 1800;            // first run starts right after the logo appears
+            const TRAVEL = 1900, CYCLE = 5000;   // each run takes 1.9s, repeats every 5s
+            let loopStart = 0, lastCycle = -1, arrived = true, frameRunning = false;
+
+            function frameTick(now) {
+                if (!frameRunning) return;
+                const c = now - loopStart;
+                const k = Math.floor(c / CYCLE), ct = c - k * CYCLE;
+                if (k !== lastCycle) { lastCycle = k; arrived = false; }
+                const p = ct / TRAVEL;
+                sparkX = p < 1 ? easeInOut(p) * (frameLen + TAIL) : -1;
+                if (!arrived && sparkX >= frameLen - 4) { arrived = true; pulseKnot(); }
+                paintFrame();
+                requestAnimationFrame(frameTick);
+            }
+            function startFrame() {
+                if (frameRunning || !frameSvg) return;
+                frameRunning = true;
+                loopStart = performance.now(); lastCycle = -1;
+                requestAnimationFrame(frameTick);
+            }
+
+            layoutFrame();
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutFrame);
+            window.addEventListener('load', layoutFrame);
+            let frameRaf;
+            window.addEventListener('resize', () => {
+                cancelAnimationFrame(frameRaf);
+                frameRaf = requestAnimationFrame(layoutFrame);
+            });
+
+            if (frameSvg && !reduceMotion) {
+                let frameStarted = false;
+                setTimeout(() => { frameStarted = true; startFrame(); }, FIRST_DELAY);
+                // pause while the hero is scrolled away
+                new IntersectionObserver(entries => {
+                    if (entries[0].isIntersecting) { if (frameStarted) startFrame(); }
+                    else { frameRunning = false; sparkX = -1; paintFrame(); }
+                }).observe(frameCover);
+            }
 
             // Slideshow with Ken Burns + progress bars
             const heroSlides = document.querySelectorAll('.hero-slide');
