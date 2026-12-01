@@ -1,406 +1,579 @@
 /* ============================================
    FOOTER STYLES
-   Green Theme with Moving Shaded Stripes
+   Navy & Gold theme · matches the site design
+   Travelling gold light, drifting glows
    Compatible with Desktop, Laptop & Mobile
    ============================================ */
 
 /* ----- FOOTER BASE ----- */
 .footer {
-    background: linear-gradient(145deg, #0a2e1c 0%, #1a4a2a 50%, #0d331f 100%);
-    color: #f0f5ea;
-    padding: 3rem 0 1.5rem;
+    --f-navy-900: #06121f;
+    --f-navy-800: #0a2f45;
+    --f-navy-700: #0a4d68;
+    --f-teal: #088395;
+    --f-gold: #F8DE7E;
+    --f-gold-500: #c9a84c;
+    --f-text: rgba(255, 255, 255, 0.78);
+    --f-muted: rgba(255, 255, 255, 0.55);
+
     position: relative;
     overflow: hidden;
-    border-top: 3px solid rgba(248, 222, 126, 0.25);
-    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.2);
+    isolation: isolate;
     width: 100%;
     margin-top: auto;
+    padding: 4.5rem 0 1.6rem;
+    color: var(--f-text);
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:
+        radial-gradient(900px 500px at 50% 0%, rgba(10, 77, 104, 0.55), transparent 70%),
+        linear-gradient(180deg, var(--f-navy-800) 0%, var(--f-navy-900) 100%);
 }
 
 /* ============================================================
-   BACKGROUND ANIMATIONS
+   BACKGROUND DECORATION
    ============================================================ */
 
-/* 1. Pulsing radial glow (like original header) */
+/* faint repeating crosses, fading out towards the edges */
 .footer::before {
     content: '';
     position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle, rgba(248, 222, 126, 0.05) 0%, rgba(248, 222, 126, 0) 70%);
-    animation: footerPulse 20s infinite linear;
-    z-index: 0;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M29 18h2v24h-2zM23 24h14v2H23z' fill='%23F8DE7E'/%3E%3C/svg%3E");
+    background-size: 60px 60px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 10%, transparent 70%);
+            mask-image: radial-gradient(ellipse at 50% 30%, #000 10%, transparent 70%);
     pointer-events: none;
 }
 
-@keyframes footerPulse {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-}
-
-/* 2. Moving Shaded Stripes - Fast Set */
-.footer .stripe-container {
+/* Soft glows drifting slowly behind the content */
+.footer .footer-aurora {
     position: absolute;
     inset: 0;
-    z-index: 0;
+    z-index: -2;
     pointer-events: none;
     overflow: hidden;
 }
-
-.footer .stripe {
+.footer .footer-aurora span {
     position: absolute;
-    top: -50%;
-    height: 200%;
-    width: 8%;
-    background: linear-gradient(
-        90deg,
-        rgba(248, 222, 126, 0) 0%,
-        rgba(248, 222, 126, 0.05) 30%,
-        rgba(248, 222, 126, 0.10) 50%,
-        rgba(248, 222, 126, 0.05) 70%,
-        rgba(248, 222, 126, 0) 100%
-    );
-    transform: skewX(-25deg);
-    animation: stripeSlide 12s infinite linear;
-}
-
-.footer .stripe:nth-child(1) { left: -10%; animation-duration: 14s; }
-.footer .stripe:nth-child(2) { left: 5%; animation-duration: 18s; animation-delay: 1s; width: 10%; }
-.footer .stripe:nth-child(3) { left: 20%; animation-duration: 16s; animation-delay: 2.5s; width: 6%; }
-.footer .stripe:nth-child(4) { left: 35%; animation-duration: 20s; animation-delay: 0.5s; width: 12%; }
-.footer .stripe:nth-child(5) { left: 50%; animation-duration: 15s; animation-delay: 3s; width: 7%; }
-.footer .stripe:nth-child(6) { left: 65%; animation-duration: 17s; animation-delay: 1.8s; width: 9%; }
-.footer .stripe:nth-child(7) { left: 80%; animation-duration: 19s; animation-delay: 0.2s; width: 8%; }
-.footer .stripe:nth-child(8) { left: 95%; animation-duration: 13s; animation-delay: 2s; width: 11%; }
-
-@keyframes stripeSlide {
-    0% { transform: skewX(-25deg) translateX(-100%); opacity: 0; }
-    5% { opacity: 1; }
-    90% { opacity: 1; }
-    100% { transform: skewX(-25deg) translateX(1200%); opacity: 0; }
-}
-
-/* 3. Moving Shaded Stripes - Slow Set (different angle) */
-.footer .stripe-slow {
-    position: absolute;
-    top: -30%;
-    height: 160%;
-    width: 5%;
-    background: linear-gradient(
-        90deg,
-        rgba(248, 222, 126, 0) 0%,
-        rgba(248, 222, 126, 0.03) 25%,
-        rgba(248, 222, 126, 0.07) 50%,
-        rgba(248, 222, 126, 0.03) 75%,
-        rgba(248, 222, 126, 0) 100%
-    );
-    transform: skewX(-35deg);
-    animation: stripeSlideSlow 25s infinite linear;
-    z-index: 0;
-}
-
-.footer .stripe-slow:nth-child(9) { left: 10%; animation-delay: 0s; width: 12%; }
-.footer .stripe-slow:nth-child(10) { left: 45%; animation-delay: 3s; width: 8%; }
-.footer .stripe-slow:nth-child(11) { left: 75%; animation-delay: 6s; width: 15%; }
-
-@keyframes stripeSlideSlow {
-    0% { transform: skewX(-35deg) translateX(-150%); opacity: 0; }
-    10% { opacity: 1; }
-    90% { opacity: 1; }
-    100% { transform: skewX(-35deg) translateX(1200%); opacity: 0; }
-}
-
-/* 4. Floating Particles */
-.footer .particle {
-    position: absolute;
-    width: 8px;
-    height: 8px;
-    background: rgba(248, 222, 126, 0.12);
     border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.45;
+    will-change: transform;
+}
+.footer .footer-aurora span:nth-child(1) {
+    width: 420px; height: 420px;
+    left: -120px; top: -160px;
+    background: #c9a84c;
+    opacity: 0.28;
+    animation: auroraA 22s ease-in-out infinite alternate;
+}
+.footer .footer-aurora span:nth-child(2) {
+    width: 520px; height: 520px;
+    right: -160px; bottom: -260px;
+    background: #088395;
+    animation: auroraB 26s ease-in-out infinite alternate;
+}
+.footer .footer-aurora span:nth-child(3) {
+    width: 300px; height: 300px;
+    left: 45%; top: 30%;
+    background: #0a4d68;
+    opacity: 0.6;
+    animation: auroraC 30s ease-in-out infinite alternate;
+}
+@keyframes auroraA { to { transform: translate(160px, 120px) scale(1.2); } }
+@keyframes auroraB { to { transform: translate(-200px, -120px) scale(1.15); } }
+@keyframes auroraC { to { transform: translate(-180px, -60px) scale(0.8); } }
+
+/* Gold hairline along the top edge, with light travelling
+   out from the centre to both sides */
+.footer .footer-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    z-index: 1;
     pointer-events: none;
-    z-index: 0;
-    animation: floatParticle 14s infinite ease-in-out;
+    background: linear-gradient(90deg, transparent, rgba(248, 222, 126, 0.35) 20%, rgba(248, 222, 126, 0.35) 80%, transparent);
+}
+.footer .footer-glow::before,
+.footer .footer-glow::after {
+    content: '';
+    position: absolute;
+    top: -1px;
+    width: 180px;
+    height: 3px;
+    border-radius: 3px;
+    filter: drop-shadow(0 0 6px rgba(248, 222, 126, 0.9));
+    opacity: 0;
+}
+.footer .footer-glow::before {
+    right: 50%;
+    background: linear-gradient(90deg, rgba(255, 251, 232, 0), #fffbe8 15%, rgba(248, 222, 126, 0));
+    animation: glowLeft 7s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+.footer .footer-glow::after {
+    left: 50%;
+    background: linear-gradient(90deg, rgba(248, 222, 126, 0), #fffbe8 85%, rgba(255, 251, 232, 0));
+    animation: glowRight 7s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+@keyframes glowLeft {
+    0%   { transform: translateX(180px); opacity: 0; }
+    6%   { opacity: 1; }
+    45%  { transform: translateX(-50vw); opacity: 1; }
+    52%, 100% { transform: translateX(-50vw); opacity: 0; }
+}
+@keyframes glowRight {
+    0%   { transform: translateX(-180px); opacity: 0; }
+    6%   { opacity: 1; }
+    45%  { transform: translateX(50vw); opacity: 1; }
+    52%, 100% { transform: translateX(50vw); opacity: 0; }
 }
 
-.footer .particle:nth-child(12) { left: 8%; top: 15%; animation-delay: 0s; width: 10px; height: 10px; }
-.footer .particle:nth-child(13) { left: 22%; top: 70%; animation-delay: 1.5s; width: 6px; height: 6px; }
-.footer .particle:nth-child(14) { left: 40%; top: 8%; animation-delay: 3s; width: 14px; height: 14px; }
-.footer .particle:nth-child(15) { left: 58%; top: 85%; animation-delay: 0.8s; width: 8px; height: 8px; }
-.footer .particle:nth-child(16) { left: 75%; top: 20%; animation-delay: 2.2s; width: 12px; height: 12px; }
-.footer .particle:nth-child(17) { left: 90%; top: 50%; animation-delay: 4s; width: 6px; height: 6px; }
-
-@keyframes floatParticle {
-    0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 0.2; }
-    25% { transform: translateY(-35px) scale(1.2) rotate(90deg); opacity: 0.5; }
-    50% { transform: translateY(-70px) scale(1) rotate(180deg); opacity: 0.2; }
-    75% { transform: translateY(-35px) scale(0.8) rotate(270deg); opacity: 0.4; }
-    100% { transform: translateY(0) scale(1) rotate(360deg); opacity: 0.2; }
+/* small diamond in the middle of the top line, where the light starts */
+.footer .footer-glow i {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 9px;
+    height: 9px;
+    margin: -4px 0 0 -4.5px;
+    background: var(--f-gold);
+    transform: rotate(45deg);
+    box-shadow: 0 0 12px 3px rgba(248, 222, 126, 0.6);
+    animation: knotPulse 7s ease-out infinite;
+}
+@keyframes knotPulse {
+    0%   { box-shadow: 0 0 22px 8px rgba(255, 240, 190, 1); }
+    25%, 100% { box-shadow: 0 0 10px 2px rgba(248, 222, 126, 0.5); }
 }
 
 /* ============================================================
    FOOTER CONTAINER - GRID LAYOUT
    ============================================================ */
 .footer-container {
-    max-width: 1300px;
-    margin: 0 auto;
-    padding: 0 2rem;
     position: relative;
     z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
     display: grid;
-    grid-template-columns: 2fr 1fr 1.2fr;
-    gap: 2.5rem;
+    grid-template-columns: 1.6fr 1fr 1.4fr;
+    gap: 3rem;
 }
 
 /* ============================================================
    COLUMN 1: BRAND & SOCIAL
    ============================================================ */
 .footer-col-brand h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.8rem;
-    color: #F8DE7E;
-    margin-bottom: 0.2rem;
-    letter-spacing: 0.5px;
+    font-family: 'Marcellus', 'Playfair Display', Georgia, serif;
+    font-weight: 400;
+    font-size: 2.2rem;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    color: var(--f-gold);
+    text-shadow: 0 0 24px rgba(248, 222, 126, 0.25);
+    margin-bottom: 0.4rem;
 }
 
 .footer-col-brand .sub {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.1rem;
-    color: #c7d5b0;
-    margin-bottom: 1rem;
-    font-style: italic;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 1.4rem;
+}
+.footer-col-brand .sub::after {
+    content: '';
+    flex: 0 0 40px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--f-gold-500), transparent);
 }
 
 .footer-col-brand p {
-    font-size: 0.95rem;
-    line-height: 1.7;
-    color: rgba(240, 245, 234, 0.8);
     max-width: 400px;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.6rem;
+    font-size: 0.93rem;
+    line-height: 1.85;
+    color: var(--f-text);
 }
 
 .footer-social {
     display: flex;
-    gap: 0.8rem;
     flex-wrap: wrap;
+    gap: 0.75rem;
 }
 
 .footer-social a {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(248, 222, 126, 0.2);
-    color: #f0f5ea;
-    font-size: 1.1rem;
-    transition: all 0.25s ease;
+    border: 1px solid rgba(248, 222, 126, 0.3);
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    font-size: 1.05rem;
     text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* ring that ripples out on hover */
+.footer-social a::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: 50%;
+    border: 1px solid var(--f-gold);
+    opacity: 0;
+    transform: scale(1);
+}
+.footer-social a:hover {
+    background: var(--f-gold);
+    border-color: var(--f-gold);
+    color: var(--f-navy-800);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px -6px rgba(248, 222, 126, 0.55);
+}
+.footer-social a:hover::after { animation: socialRipple 0.8s ease-out; }
+@keyframes socialRipple {
+    from { opacity: 0.9; transform: scale(1); }
+    to   { opacity: 0; transform: scale(1.6); }
 }
 
-.footer-social a:hover {
-    background: #F8DE7E;
-    color: #0a2e1c;
-    transform: translateY(-4px) scale(1.05);
-    border-color: #F8DE7E;
-    box-shadow: 0 6px 20px rgba(248, 222, 126, 0.3);
+/* ============================================================
+   COLUMN HEADINGS
+   ============================================================ */
+.footer-col-links h4,
+.footer-col-seed h4 {
+    position: relative;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--f-gold);
+    margin-bottom: 1.4rem;
+    padding-bottom: 0.9rem;
+}
+.footer-col-links h4::after,
+.footer-col-seed h4::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 46px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--f-gold), transparent);
 }
 
 /* ============================================================
    COLUMN 2: QUICK LINKS
    ============================================================ */
-.footer-col-links h4,
-.footer-col-seed h4 {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 1rem;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    color: #F8DE7E;
-    margin-bottom: 1.2rem;
-    border-bottom: 2px solid rgba(248, 222, 126, 0.15);
-    padding-bottom: 0.6rem;
-}
-
 .footer-links {
     list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
-.footer-links li {
-    margin-bottom: 0.65rem;
-}
+.footer-links li { margin-bottom: 0.85rem; }
 
 .footer-links a {
-    color: rgba(240, 245, 234, 0.75);
-    text-decoration: none;
-    font-size: 0.92rem;
-    transition: all 0.2s ease;
+    position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 10px;
+    color: var(--f-text);
+    font-size: 0.93rem;
+    text-decoration: none;
+    transition: color 0.3s ease;
 }
-
 .footer-links a i {
-    font-size: 0.65rem;
-    color: #F8DE7E;
-    opacity: 0.6;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.55rem;
+    color: var(--f-gold);
+    border: 1px solid rgba(248, 222, 126, 0.3);
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
-
-.footer-links a:hover {
-    color: #F8DE7E;
-    transform: translateX(5px);
+/* underline that draws in on hover */
+.footer-links a::after {
+    content: '';
+    position: absolute;
+    left: 30px;
+    right: 0;
+    bottom: -3px;
+    height: 1px;
+    background: var(--f-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.footer-links a:hover { color: #fff; }
+.footer-links a:hover::after { transform: scaleX(1); }
+.footer-links a:hover i {
+    background: var(--f-gold);
+    border-color: var(--f-gold);
+    color: var(--f-navy-800);
+    transform: translateX(3px);
 }
 
 /* ============================================================
    COLUMN 3: SEEDS OF HOPE CARD
    ============================================================ */
-.seed-card {
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-    border-radius: 20px;
-    padding: 1.5rem 1.2rem;
-    border: 1px solid rgba(248, 222, 126, 0.15);
-    transition: all 0.3s ease;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+@property --seed-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
 }
 
+.seed-card {
+    position: relative;
+    padding: 1.6rem 1.5rem 1.5rem;
+    border-radius: 22px;
+    background:
+        radial-gradient(260px 180px at 100% 0%, rgba(248, 222, 126, 0.14), transparent 70%),
+        linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.6);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+}
+/* slowly rotating gold border */
+.seed-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: conic-gradient(from var(--seed-angle),
+        rgba(248, 222, 126, 0.15) 0deg,
+        rgba(248, 222, 126, 0.9) 60deg,
+        rgba(248, 222, 126, 0.15) 120deg,
+        rgba(248, 222, 126, 0.15) 360deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    animation: seedSpin 6s linear infinite;
+    pointer-events: none;
+}
+@keyframes seedSpin { to { --seed-angle: 360deg; } }
+
 .seed-card:hover {
-    border-color: rgba(248, 222, 126, 0.45);
-    background: rgba(255, 255, 255, 0.08);
-    transform: translateY(-3px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 28px 50px -20px rgba(0, 0, 0, 0.7), 0 0 40px -10px rgba(248, 222, 126, 0.25);
 }
 
 .seed-card .seed-icon {
-    font-size: 2rem;
-    color: #F8DE7E;
-    margin-bottom: 0.2rem;
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    margin-bottom: 0.9rem;
+    font-size: 1.2rem;
+    color: var(--f-navy-800);
+    background: linear-gradient(135deg, var(--f-gold), var(--f-gold-500));
+    box-shadow: 0 10px 22px -10px rgba(201, 168, 76, 0.9);
+    animation: seedSway 4s ease-in-out infinite;
+    transform-origin: 50% 100%;
+}
+@keyframes seedSway {
+    0%, 100% { transform: rotate(-4deg); }
+    50%      { transform: rotate(4deg); }
 }
 
 .seed-card h5 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.3rem;
-    color: #F8DE7E;
-    margin-bottom: 0.2rem;
+    font-family: 'Marcellus', 'Playfair Display', Georgia, serif;
+    font-weight: 400;
+    font-size: 1.4rem;
+    line-height: 1.25;
+    color: #fff;
+    margin-bottom: 0.25rem;
 }
 
 .seed-card .seed-tag {
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: #b0c8a8;
-    margin-bottom: 0.6rem;
     display: block;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--f-gold);
+    margin-bottom: 0.8rem;
 }
 
 .seed-card p {
     font-size: 0.9rem;
-    line-height: 1.6;
-    color: rgba(240, 245, 234, 0.75);
-    margin-bottom: 1.2rem;
+    line-height: 1.7;
+    color: var(--f-text);
+    margin-bottom: 1.3rem;
 }
+.seed-card p strong { color: var(--f-gold); font-weight: 600; }
 
 .seed-btn {
+    position: relative;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    background: linear-gradient(135deg, #d39a3a, #F8DE7E);
-    color: #0a2e1c;
-    font-weight: 700;
-    padding: 0.65rem 1.5rem;
-    border-radius: 40px;
-    text-decoration: none;
-    font-size: 0.85rem;
-    transition: all 0.3s ease;
+    gap: 9px;
+    padding: 0.75rem 1.6rem;
     border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, var(--f-gold), #d4a94a);
+    color: var(--f-navy-800);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none;
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(211, 154, 58, 0.35);
+    box-shadow: 0 8px 22px -6px rgba(212, 169, 74, 0.6);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
 }
-
-.seed-btn i {
-    font-size: 0.9rem;
+/* light sheen across the button */
+.seed-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    transform: skewX(-20deg);
+    animation: seedShine 4s ease-in-out infinite;
 }
-
+@keyframes seedShine {
+    0%, 65% { left: -100%; }
+    100%    { left: 160%; }
+}
+.seed-btn i { font-size: 0.9rem; }
 .seed-btn:hover {
-    transform: translateY(-3px) scale(1.02);
-    box-shadow: 0 8px 24px rgba(211, 154, 58, 0.5);
-    background: linear-gradient(135deg, #e8b84a, #F8DE7E);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px -6px rgba(212, 169, 74, 0.75);
 }
 
 /* ============================================================
    CONTACT EXTRAS (Chaplain, Kaikkarans, Email)
    ============================================================ */
 .footer-contact-extras {
-    margin-top: 1.2rem;
+    margin-top: 1.5rem;
+    padding-top: 1.3rem;
+    border-top: 1px solid rgba(248, 222, 126, 0.12);
     font-size: 0.85rem;
-    color: rgba(240, 245, 234, 0.5);
     line-height: 1.6;
-    border-top: 1px solid rgba(248, 222, 126, 0.08);
-    padding-top: 1rem;
+    color: var(--f-muted);
 }
+
+.footer-contact-extras .fc-group { margin-bottom: 1rem; }
+.footer-contact-extras .fc-group:last-child { margin-bottom: 0; }
 
 .footer-contact-extras strong {
-    color: #F8DE7E;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 0.45rem;
+    color: var(--f-gold);
+    font-size: 0.7rem;
     font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
 }
 
-.footer-contact-extras .role-icon {
-    color: #F8DE7E;
-    margin-right: 4px;
-}
+.footer-contact-extras .role-icon { color: var(--f-gold); }
 
 .footer-contact-extras a {
-    color: rgba(240, 245, 234, 0.7);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 3px 0;
+    color: var(--f-text);
     text-decoration: none;
-    transition: color 0.2s;
+    transition: color 0.3s ease;
 }
-
-.footer-contact-extras a:hover {
-    color: #F8DE7E;
+.footer-contact-extras a i {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    color: var(--f-gold);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(248, 222, 126, 0.2);
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
+.footer-contact-extras a:hover { color: #fff; }
+.footer-contact-extras a:hover i {
+    background: var(--f-gold);
+    border-color: var(--f-gold);
+    color: var(--f-navy-800);
+}
+.footer-contact-extras .fc-place a { word-break: break-word; }
 
 /* ============================================================
    FOOTER BOTTOM
    ============================================================ */
 .footer-bottom {
-    max-width: 1300px;
-    margin: 2.5rem auto 0;
-    padding: 1.2rem 2rem 0;
-    border-top: 1px solid rgba(248, 222, 126, 0.08);
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 3rem auto 0;
+    padding: 1.4rem 2rem 0;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
+    gap: 0.6rem;
     font-size: 0.8rem;
-    color: rgba(240, 245, 234, 0.45);
-    position: relative;
-    z-index: 2;
+    color: var(--f-muted);
+}
+/* divider with a small diamond in the middle */
+.footer-bottom::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 2rem;
+    right: 2rem;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(248, 222, 126, 0.25), transparent);
 }
 
 .footer-bottom a {
-    color: #F8DE7E;
+    color: var(--f-gold);
     text-decoration: none;
     font-weight: 500;
-    transition: color 0.2s;
+    transition: color 0.3s ease;
 }
-
-.footer-bottom a:hover {
-    color: #fff;
-}
+.footer-bottom a:hover { color: #fff; }
 
 .footer-bottom .creator {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 6px;
 }
-
 .footer-bottom .creator i {
-    font-size: 0.7rem;
-    color: #F8DE7E;
+    font-size: 0.75rem;
+    color: #e86a7c;
+    animation: heartBeat 1.6s ease-in-out infinite;
+}
+@keyframes heartBeat {
+    0%, 40%, 100% { transform: scale(1); }
+    15%           { transform: scale(1.3); }
+    25%           { transform: scale(0.95); }
 }
 
 /* ============================================================
@@ -410,162 +583,97 @@
 /* Laptop & Small Desktop */
 @media (max-width: 1024px) {
     .footer-container {
-        gap: 2rem;
+        gap: 2.2rem;
         padding: 0 1.5rem;
     }
-    .footer-col-brand p {
-        max-width: 100%;
-    }
+    .footer-col-brand p { max-width: 100%; }
 }
 
 /* Tablet & Mobile Landscape */
 @media (max-width: 768px) {
+    .footer { padding: 3.6rem 0 1.4rem; }
+
     .footer-container {
         grid-template-columns: 1fr 1fr;
-        gap: 2rem;
-        padding: 0 1.2rem;
+        gap: 2.4rem 2rem;
+        padding: 0 1.4rem;
     }
-
-    .footer-col-brand {
-        grid-column: 1 / -1;
-    }
-
-    .footer-col-brand p {
-        max-width: 100%;
-    }
-
-    .footer-col-links {
-        grid-column: 1 / 2;
-    }
-
-    .footer-col-seed {
-        grid-column: 2 / 3;
-    }
+    .footer-col-brand { grid-column: 1 / -1; }
+    .footer-col-links { grid-column: 1 / 2; }
+    .footer-col-seed  { grid-column: 2 / 3; }
 
     .footer-bottom {
         flex-direction: column;
-        gap: 0.5rem;
         text-align: center;
-        padding: 1rem 1.2rem 0;
+        padding: 1.2rem 1.4rem 0;
+        margin-top: 2.4rem;
     }
-
-    /* Reduce animation intensity on mobile for performance */
-    .footer .stripe {
-        animation-duration: 20s !important;
-    }
-    .footer .stripe-slow {
-        animation-duration: 35s !important;
-    }
+    .footer-bottom::before { left: 1.4rem; right: 1.4rem; }
 }
 
 /* Mobile Portrait */
-@media (max-width: 480px) {
-    .footer {
-        padding: 2rem 0 1rem;
-    }
+@media (max-width: 600px) {
+    .footer { padding: 3rem 0 1.2rem; }
 
     .footer-container {
         grid-template-columns: 1fr;
-        gap: 1.5rem;
-        padding: 0 1rem;
+        gap: 2.2rem;
+        padding: 0 1.2rem;
     }
+    .footer-col-links,
+    .footer-col-seed { grid-column: 1 / -1; }
 
-    .footer-col-links {
-        grid-column: 1 / 2;
-    }
+    .footer-col-brand { text-align: center; }
+    .footer-col-brand h3 { font-size: 1.9rem; }
+    .footer-col-brand .sub { justify-content: center; font-size: 0.66rem; letter-spacing: 0.18em; }
+    .footer-col-brand .sub::after { display: none; }
+    .footer-col-brand p { margin-left: auto; margin-right: auto; font-size: 0.9rem; }
+    .footer-social { justify-content: center; }
 
-    .footer-col-seed {
-        grid-column: 1 / 2;
+    /* quick links in two columns to save space */
+    .footer-links {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.2rem 1rem;
     }
+    .footer-links a { font-size: 0.86rem; }
 
-    .footer-col-brand h3 {
-        font-size: 1.5rem;
-    }
+    .seed-card { padding: 1.4rem 1.2rem 1.3rem; }
+    .seed-card h5 { font-size: 1.25rem; }
+    .seed-btn { width: 100%; justify-content: center; }
 
-    .footer-col-brand .sub {
-        font-size: 1rem;
-    }
+    .footer-bottom { font-size: 0.72rem; padding: 1rem 1.2rem 0; margin-top: 2rem; }
+    .footer-bottom::before { left: 1.2rem; right: 1.2rem; }
 
-    .footer-col-brand p {
-        font-size: 0.9rem;
-    }
-
-    .seed-card {
-        padding: 1.2rem;
-    }
-
-    .seed-card h5 {
-        font-size: 1.1rem;
-    }
-
-    .seed-btn {
-        padding: 0.55rem 1.2rem;
-        font-size: 0.8rem;
-        width: 100%;
-        justify-content: center;
-    }
-
-    .footer-social {
-        justify-content: center;
-    }
-
-    .footer-social a {
-        width: 38px;
-        height: 38px;
-        font-size: 1rem;
-    }
-
-    .footer-links a {
-        font-size: 0.85rem;
-    }
-
-    .footer-contact-extras {
-        font-size: 0.8rem;
-    }
-
-    .footer-bottom {
-        font-size: 0.7rem;
-        padding: 0.8rem 1rem 0;
-        margin-top: 1.5rem;
-    }
-
-    /* Hide some particles on mobile for performance */
-    .footer .particle:nth-child(14),
-    .footer .particle:nth-child(16),
-    .footer .particle:nth-child(17) {
-        display: none;
-    }
+    /* lighter animation on phones */
+    .footer .footer-aurora span { filter: blur(70px); }
+    .footer .footer-aurora span:nth-child(3) { display: none; }
 }
 
 /* Small Mobile */
 @media (max-width: 360px) {
-    .footer-container {
-        padding: 0 0.8rem;
-        gap: 1.2rem;
-    }
+    .footer-container { padding: 0 0.9rem; gap: 1.8rem; }
+    .footer-col-brand h3 { font-size: 1.6rem; }
+    .footer-links { grid-template-columns: 1fr; }
+    .seed-card { padding: 1.2rem 1rem; }
+    .seed-btn { font-size: 0.76rem; padding: 0.65rem 1rem; }
+    .footer-social a { width: 38px; height: 38px; font-size: 0.9rem; }
+}
 
-    .footer-col-brand h3 {
-        font-size: 1.3rem;
+/* Respect "reduce motion" settings */
+@media (prefers-reduced-motion: reduce) {
+    .footer .footer-aurora span,
+    .footer .footer-glow::before,
+    .footer .footer-glow::after,
+    .footer .footer-glow i,
+    .seed-card::before,
+    .seed-card .seed-icon,
+    .seed-btn::before,
+    .footer-bottom .creator i {
+        animation: none !important;
     }
-
-    .seed-card {
-        padding: 1rem;
-    }
-
-    .seed-btn {
-        font-size: 0.75rem;
-        padding: 0.5rem 1rem;
-    }
-
-    .footer-social a {
-        width: 34px;
-        height: 34px;
-        font-size: 0.85rem;
-    }
-
-    .footer-links li {
-        margin-bottom: 0.5rem;
-    }
+    .footer .footer-glow::before,
+    .footer .footer-glow::after { display: none; }
 }
 
 /* ============================================================
@@ -583,6 +691,7 @@ body {
     flex-direction: column;
 }
 
-body > .footer {
+body > .footer,
+#footer-placeholder {
     margin-top: auto;
 }
