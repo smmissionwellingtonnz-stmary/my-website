@@ -119,6 +119,25 @@
             display: block;
         }
 
+        .mv-crumb {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--gold);
+            text-decoration: none;
+            margin-bottom: 22px;
+            opacity: 0;
+            animation: fadeUp 0.9s ease 0.2s forwards;
+            transition: color 0.3s ease;
+        }
+        .mv-crumb:hover { color: #fff; }
+        .mv-crumb i { font-size: 0.7rem; transition: transform 0.3s ease; }
+        .mv-crumb:hover i { transform: translateX(-4px); }
+
         .pv-title {
             font-family: 'Marcellus', serif;
             font-weight: 400;
@@ -795,7 +814,7 @@
             .scroll-top { bottom: 20px; right: 20px; width: 40px; height: 40px; font-size: 1rem; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .pv-title .char, .pv-title-sep, .pv-title-ml, .subtitle {
+            .mv-crumb, .pv-title .char, .pv-title-sep, .pv-title-ml, .subtitle {
                 animation-duration: 0.01s !important;
                 animation-delay: 0s !important;
             }
@@ -817,6 +836,8 @@
     <header class="pv-hero">
         <div class="cross-pattern" aria-hidden="true"></div>
         <canvas id="pv-particles" aria-hidden="true"></canvas>
+
+        <a href="ministries.html" class="mv-crumb"><i class="fas fa-arrow-left"></i> Ministries</a>
 
         <h1 class="pv-title" aria-label="Pithruvedhi · പിതൃവേദി">
             <span data-split aria-hidden="true">Pithruvedhi</span>
