@@ -243,6 +243,33 @@
 
         .cml-wave { position: absolute; left: 0; bottom: -1px; width: 100%; height: 90px; z-index: 2; display: block; }
 
+        /* Back link to the Ministries page */
+        .mv-crumb {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--cml-gold-soft);
+            text-decoration: none;
+            margin-bottom: 22px;
+            opacity: 0;
+            animation: crumbIn 0.9s ease 0.2s forwards;
+            transition: color 0.3s ease;
+        }
+        .mv-crumb:hover { color: #fff; }
+        .mv-crumb i { font-size: 0.7rem; transition: transform 0.3s ease; }
+        .mv-crumb:hover i { transform: translateX(-4px); }
+        @keyframes crumbIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .mv-crumb { animation: none; opacity: 1; }
+        }
+
         /* Falling roses: St. Thérèse's "shower of roses" */
         .cml-rose {
             position: absolute;
@@ -1041,6 +1068,7 @@
     <!-- ================= Hero ================= -->
     <section class="cml-hero" id="cml-hero">
         <div class="cml-hero-inner">
+            <a href="ministries.html" class="mv-crumb"><i class="fas fa-arrow-left"></i> Ministries</a>
             <div class="cml-logo">
                 <img src="images/cml/logo/cml_logo.png" alt="Cherupushpa Mission League logo">
             </div>
