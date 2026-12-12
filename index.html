@@ -704,6 +704,36 @@
             margin-top: 2px;
         }
 
+        .priest-aside { display: none; }
+        @media (min-width: 821px) {
+            .priest-aside {
+                display: block;
+                margin-top: 22px;
+                padding: 22px 22px 18px;
+                background: #fff;
+                border-radius: 18px;
+                border: 1px solid rgba(201,168,76,0.22);
+                box-shadow: 0 10px 30px -18px rgba(10,47,69,0.35);
+            }
+            .priest-aside h4 {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font-family: 'Marcellus', serif;
+                font-weight: 400;
+                font-size: 1.02rem;
+                color: #0a2f45;
+                margin-bottom: 4px;
+            }
+            .priest-aside h4 i { color: #c9a84c; font-size: 0.9rem; width: 16px; text-align: center; }
+            .priest-aside p {
+                font-size: 0.9rem;
+                color: #5b5f66;
+                line-height: 1.6;
+                margin: 0 0 14px 26px;
+            }
+        }
+
         .welcome-message {
             position: relative;
             background: #fff;
@@ -1903,6 +1933,16 @@
                         <strong>Fr. Joseph Kunnackattu</strong>
                         <span>Chaplain - St. Mary's Syro Malabar Mission, Wellington</span>
                     </p>
+
+                    <!-- Quick contact card: fills the space below the portrait on desktop and laptop -->
+                    <div class="priest-aside">
+                        <h4><i class="fas fa-location-dot"></i> Find Us</h4>
+                        <p>27 Trebann Street, Paparangi, Wellington 6037</p>
+                        <h4><i class="fas fa-phone-alt"></i> Chaplain</h4>
+                        <p>+64 27 284 1791</p>
+                        <h4><i class="fas fa-church"></i> Daily Holy Qurbana</h4>
+                        <p>Held daily at 27 Trebann Street</p>
+                    </div>
                 </div>
 
                 <div class="welcome-message w-reveal">
@@ -1912,12 +1952,6 @@
                     <p class="first">Thank you for taking the time to visit the website of St. Mary's Syro Malabar Mission Wellington, New Zealand. St. Mary's Mission of the Syro-Malabar Eparchy of Melbourne strives to live as a faithful Catholic community in Wellington. The members of this Mission are the Catholics of the Syro-Malabar Major Archiepiscopal Church, one of the most vibrant Eastern Churches in the Catholic Communion, who live in the greater Wellington Region. The Syro-Malabar Church traces back its origin to the preachings of St Thomas, the Apostle, in India.</p>
 
                     <p>It has currently 7 family wards comprising of more than 350 families. This Mission continues to grow in the footsteps of St Thomas the Apostle by celebrating the Syro-Malabar Liturgy in its Synodal form contributing towards the beauty of Catholic traditions. The Community is privileged to have daily Holy Qurbana (Holy Mass) at 27 Trebann Street, Paparangi. The community runs its Catechism Classes every Sunday, attended by more than 250 students and 25 volunteer teachers. We have a dynamic youth group known as SMYM.</p>
-
-                    <div class="w-highlights">
-                        <span><i class="fas fa-location-dot"></i> 27 Trebann Street, Paparangi</span>
-                        <span><i class="fas fa-calendar-check"></i> Daily Holy Qurbana</span>
-                        <span><i class="fas fa-users"></i> SMYM Youth</span>
-                    </div>
 
                     <p>The Community consists of migrated professionals of Catholic families from different dioceses hailing mostly from Kerala and different parts of India. The Community had its presence in greater Wellington since 2006 with once in a month Holy Qurbana assisted by priests of Syro-Malabar origin. Currently, St. Mary's Mission is one of the most vibrant communities in New Zealand.</p>
 
